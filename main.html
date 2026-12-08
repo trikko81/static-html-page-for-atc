@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Mouse Grid</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <div class="terrain-tile" role="img" aria-label="Isometric terrain with snow">
+        <span class="terrain-square" style="--tile-x: 0; --tile-y: 1"></span>
+        <span class="terrain-square" style="--tile-x: 1; --tile-y: 2"></span>
+        <span class="terrain-square" style="--tile-x: 2; --tile-y: 3"></span>
+        <span class="terrain-square" style="--tile-x: 3; --tile-y: 4"></span>
+        <span class="terrain-square" style="--tile-x: 4; --tile-y: 5"></span>
+        <span class="terrain-square" style="--tile-x: 5; --tile-y: 6"></span>
+        <span class="terrain-square" style="--tile-x: -1; --tile-y: 2"></span>
+        <span class="terrain-square" style="--tile-x: 0; --tile-y: 3"></span>
+        <span class="terrain-square" style="--tile-x: 1; --tile-y: 4"></span>
+        <span class="terrain-square" style="--tile-x: 2; --tile-y: 5"></span>
+        <span class="terrain-square" style="--tile-x: 3; --tile-y: 6"></span>
+        <span class="terrain-square" style="--tile-x: 4; --tile-y: 7"></span>
+        <span class="terrain-square" style="--tile-x: -2; --tile-y: 3"></span>
+        <span class="terrain-square" style="--tile-x: -1; --tile-y: 4"></span>
+        <span class="terrain-square" style="--tile-x: 0; --tile-y: 5"></span>
+        <span class="terrain-square" style="--tile-x: 1; --tile-y: 6"></span>
+        <span class="terrain-square" style="--tile-x: 2; --tile-y: 7"></span>
+        <span class="terrain-square" style="--tile-x: 3; --tile-y: 8"></span>
+        <span class="terrain-square" style="--tile-x: -3; --tile-y: 4"></span>
+        <span class="terrain-square" style="--tile-x: -2; --tile-y: 5"></span>
+        <span class="terrain-square" style="--tile-x: -1; --tile-y: 6"></span>
+        <span class="terrain-square" style="--tile-x: 0; --tile-y: 7"></span>
+        <span class="terrain-square" style="--tile-x: 1; --tile-y: 8"></span>
+        <span class="terrain-square" style="--tile-x: 2; --tile-y: 9"></span>
+        <span class="terrain-square" style="--tile-x: -4; --tile-y: 5"></span>
+        <span class="terrain-square" style="--tile-x: -3; --tile-y: 6"></span>
+        <span class="terrain-square" style="--tile-x: -2; --tile-y: 7"></span>
+        <span class="terrain-square" style="--tile-x: -1; --tile-y: 8"></span>
+        <span class="terrain-square" style="--tile-x: 0; --tile-y: 9"></span>
+        <span class="terrain-square" style="--tile-x: 1; --tile-y: 10"></span>
+        <span class="terrain-square" style="--tile-x: -5; --tile-y: 6"></span>
+        <span class="terrain-square" style="--tile-x: -4; --tile-y: 7"></span>
+        <span class="terrain-square" style="--tile-x: -3; --tile-y: 8"></span>
+        <span class="terrain-square" style="--tile-x: -2; --tile-y: 9"></span>
+        <span class="terrain-square" style="--tile-x: -1; --tile-y: 10"></span>
+        <span class="terrain-square" style="--tile-x: 0; --tile-y: 11"></span>
+    </div>
+    <div class="cloud-bank" aria-hidden="true">
+        <div class="snow-cloud"><i></i></div>
+        <div class="snow-cloud"><i></i></div>
+        <div class="snow-cloud"><i></i></div>
+    </div>
+    <main class="grid" aria-label="Mouse position grid">
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="row">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+    </main>
+    <div class="readout">Hover over a square</div>
+</body>
+
+</html>
