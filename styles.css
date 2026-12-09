@@ -39,6 +39,7 @@ body {
   z-index: 1;
   top: 8px;
   left: 8px;
+  text-shadow: 0 0 3px #fff;
   pointer-events: none;
 }
 .grid:has(.row > i:hover) + .readout {
@@ -240,4 +241,218 @@ body:has(.grid .row > i:hover) .cloud-bank {
   .snow-cloud i {
     animation: none;
   }
+}
+
+/* Planting begins after the last strip of snow has settled. */
+@property --winter-trigger {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --winter-phase {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.planting {
+  display: none;
+}
+
+@supports (opacity: calc(1px / 1px)) and (animation-play-state: if(style(--winter-trigger: 1): running; else: paused)) {
+  body {
+    --last-tile-x: calc(50vw + var(--terrain-width) * 5 / 12);
+    --at-last-tile: clamp(0, round(up, calc((var(--cloud-x) + var(--hover-square) / 2 - var(--last-tile-x)) / 1px), 1), 1);
+    --winter-trigger: var(--at-last-tile);
+    transition: --winter-trigger 0s calc((1 - var(--at-last-tile)) * 2700ms);
+    animation: winter-to-planting 2500ms steps(1, end) forwards;
+    animation-play-state: if(style(--winter-trigger: 1): running; else: paused);
+  }
+
+  .cloud-bank {
+    opacity: if(style(--winter-phase: 0): 1; else: 0);
+    transition-property: transform, opacity;
+    transition-duration: 380ms, 900ms;
+    transition-delay: 86400s, 0s;
+  }
+
+  body:has(.grid .row > i:hover) .cloud-bank {
+    transition-delay: 0s, 0s;
+  }
+
+}
+
+@keyframes winter-to-planting {
+  0% { --winter-phase: 0; }
+  48% { --winter-phase: 1; }
+  100% { --winter-phase: 2; }
+}
+
+@property --tree-growth {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.terrain-tile { z-index: 1; }
+.cloud-bank { z-index: 2; }
+.grid { z-index: 4; }
+
+@supports (opacity: if(style(--winter-phase: 2): 1; else: 0)) {
+  body {
+    --dusk-delay: 1879ms;
+    --start-planting: if(style(--winter-phase: 2): running; else: paused);
+  }
+
+  .planting {
+    display: block;
+    --land-height: calc(var(--terrain-width) / 1.48);
+  }
+
+  .terrain-tile {
+    animation: terrain-dusk 3s ease-in-out var(--dusk-delay) forwards;
+    animation-play-state: var(--start-planting);
+  }
+
+  .planting-spot {
+    position: fixed;
+    z-index: 3;
+    left: calc(50vw + var(--terrain-width) * var(--forest-x));
+    top: calc(50dvh + var(--land-height) * var(--forest-y));
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    --growth: var(--tree-growth);
+    animation: plant-tree 720ms linear var(--plant-delay) forwards;
+    animation-play-state: var(--start-planting);
+  }
+
+  .tree-mesh {
+    position: absolute;
+    width: calc(clamp(34px, var(--terrain-width) / 5.8, 164px) * var(--model-width));
+    aspect-ratio: var(--model-ratio);
+    transform: translate(var(--origin-x), var(--origin-y)) scale(clamp(0, calc((var(--growth) - .42) / .58), 1));
+    transform-origin: calc(-1 * var(--origin-x)) calc(-1 * var(--origin-y));
+  }
+
+  .tree-mesh > span {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(var(--outline));
+    background: var(--face);
+  }
+
+  .planting-seed {
+    position: absolute;
+    width: 7px;
+    height: 10px;
+    margin-left: -3px;
+    border-radius: 55% 45%;
+    background: repeating-linear-gradient(35deg, #745037 0 3px, #a57950 3px 5px);
+    translate: 0 clamp(-64px, calc(-64px + var(--growth) * 152.38px), 0px);
+    opacity: clamp(0, calc(min(var(--growth), .42 - var(--growth)) * 30), 1);
+  }
+
+  .night-sky {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(#09172e, #223f62);
+    opacity: 0;
+    animation: forest-dusk 3s ease-in-out var(--dusk-delay) forwards;
+    animation-play-state: var(--start-planting);
+  }
+}
+
+@keyframes plant-tree {
+  from { --tree-growth: 0; }
+  to { --tree-growth: 1; }
+}
+
+@keyframes terrain-dusk {
+  from { filter: brightness(1); }
+  to { filter: brightness(.59) saturate(.86); }
+}
+
+@keyframes forest-dusk {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planting-spot,
+  .night-sky, .terrain-tile { animation-duration: 100ms; }
+  .planting-seed { display: none; }
+}
+
+.tree-mesh[data-model="Woodland_Plain"] { --model-width: 0.9365; --model-ratio: 0.9319; --origin-x: -50.00%; --origin-y: -95.65%; }
+.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(1) { --face: #3e2a1d; --outline: 52.93% 100.00%, 60.32% 94.41%, 59.70% 60.86%, 52.75% 66.12%; }
+.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(2) { --face: #4c3325; --outline: 39.68% 96.88%, 52.93% 100.00%, 52.75% 66.12%, 40.30% 63.18%; }
+.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(3) { --face: #523829; --outline: 40.30% 63.18%, 52.75% 66.12%, 59.70% 60.86%, 47.25% 57.93%; }
+.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(4) { --face: #164031; --outline: 13.00% 52.33%, 61.66% 63.78%, 87.00% 44.63%, 38.34% 33.18%; }
+.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(5) { --face: #0e3024; --outline: 65.76% 96.71%, 100.00% 70.83%, 87.00% 44.63%, 61.66% 63.78%; }
+.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(6) { --face: #1b5039; --outline: 22.51% 31.31%, 58.55% 39.80%, 77.49% 25.49%, 41.45% 17.00%; }
+.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(7) { --face: #133d2a; --outline: 61.88% 69.91%, 88.18% 50.04%, 77.49% 25.49%, 58.55% 39.80%; }
+.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(8) { --face: #153e30; --outline: 0.00% 81.23%, 65.76% 96.71%, 61.66% 63.78%, 13.00% 52.33%; }
+.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(9) { --face: #1a4d37; --outline: 11.82% 58.13%, 61.88% 69.91%, 58.55% 39.80%, 22.51% 31.31%; }
+.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(10) { --face: #1a4831; --outline: 58.00% 43.58%, 76.35% 29.71%, 66.60% 5.10%, 55.04% 13.83%; }
+.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(11) { --face: #255f42; --outline: 33.40% 8.74%, 55.04% 13.83%, 66.60% 5.10%, 44.96% 0.00%; }
+.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(12) { --face: #235b3f; --outline: 23.65% 35.49%, 58.00% 43.58%, 55.04% 13.83%, 33.40% 8.74%; }
+.tree-mesh[data-model="Alpine_Plain"] { --model-width: 0.7718; --model-ratio: 0.6665; --origin-x: -50.00%; --origin-y: -96.92%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(1) { --face: #3e2a1d; --outline: 52.89% 100.00%, 60.21% 96.05%, 59.59% 66.92%, 52.72% 70.63%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(2) { --face: #4b3325; --outline: 39.79% 97.79%, 52.89% 100.00%, 52.72% 70.63%, 40.41% 68.56%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(3) { --face: #523829; --outline: 40.41% 68.56%, 52.72% 70.63%, 59.59% 66.92%, 47.28% 64.84%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(4) { --face: #164031; --outline: 11.50% 57.54%, 62.40% 66.11%, 88.50% 52.00%, 37.60% 43.43%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(5) { --face: #0e3024; --outline: 66.10% 93.01%, 100.00% 74.68%, 88.50% 52.00%, 62.40% 66.11%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(6) { --face: #1b5039; --outline: 20.66% 39.12%, 59.24% 45.62%, 79.34% 34.75%, 40.76% 28.25%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(7) { --face: #143d2f; --outline: 0.00% 81.87%, 66.10% 93.01%, 62.40% 66.11%, 11.50% 57.54%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(8) { --face: #133d2a; --outline: 62.84% 72.10%, 90.76% 57.00%, 79.34% 34.75%, 59.24% 45.62%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(9) { --face: #1a4d37; --outline: 9.24% 63.07%, 62.84% 72.10%, 59.24% 45.62%, 20.66% 39.12%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(10) { --face: #255f42; --outline: 29.00% 21.91%, 56.54% 26.54%, 71.00% 18.73%, 43.46% 14.09%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(11) { --face: #1a4831; --outline: 59.61% 50.96%, 80.88% 39.46%, 71.00% 18.73%, 56.54% 26.54%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(12) { --face: #235b3f; --outline: 19.12% 44.14%, 59.61% 50.96%, 56.54% 26.54%, 29.00% 21.91%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(13) { --face: #1a4831; --outline: 56.35% 32.07%, 71.64% 23.81%, 62.33% 2.69%, 53.62% 7.40%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(14) { --face: #255f42; --outline: 37.67% 4.71%, 53.62% 7.40%, 62.33% 2.69%, 46.38% 0.00%; }
+.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(15) { --face: #235a3f; --outline: 28.36% 27.36%, 56.35% 32.07%, 53.62% 7.40%, 37.67% 4.71%; }
+.tree-mesh[data-model="Storybook_Plain"] { --model-width: 1.0331; --model-ratio: 0.9998; --origin-x: -50.00%; --origin-y: -95.45%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(1) { --face: #3e2a1d; --outline: 52.85% 100.00%, 60.05% 94.16%, 59.45% 61.54%, 52.68% 67.02%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(2) { --face: #4c3325; --outline: 39.95% 96.74%, 52.85% 100.00%, 52.68% 67.02%, 40.55% 63.96%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(3) { --face: #523829; --outline: 40.55% 63.96%, 52.68% 67.02%, 59.45% 61.54%, 47.32% 58.47%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(4) { --face: #164031; --outline: 11.00% 59.88%, 63.05% 73.03%, 89.00% 51.99%, 36.95% 38.84%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(5) { --face: #1b5039; --outline: 18.34% 41.76%, 59.97% 52.28%, 81.66% 34.69%, 40.03% 24.17%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(6) { --face: #0e3024; --outline: 66.73% 99.20%, 100.00% 72.22%, 89.00% 51.99%, 63.05% 73.03%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(7) { --face: #133d2a; --outline: 62.79% 78.50%, 90.60% 55.95%, 81.66% 34.69%, 59.97% 52.28%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(8) { --face: #255f42; --outline: 26.70% 24.49%, 57.32% 32.22%, 73.30% 19.26%, 42.68% 11.52%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(9) { --face: #153e30; --outline: 0.00% 82.34%, 66.73% 99.20%, 63.05% 73.03%, 11.00% 59.88%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(10) { --face: #1a4831; --outline: 59.89% 58.11%, 81.49% 40.59%, 73.30% 19.26%, 57.32% 32.22%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(11) { --face: #1a4e37; --outline: 9.40% 65.01%, 62.79% 78.50%, 59.97% 52.28%, 18.34% 41.76%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(12) { --face: #255f42; --outline: 36.56% 7.49%, 54.20% 11.95%, 63.44% 4.46%, 45.80% 0.00%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(13) { --face: #1a4831; --outline: 56.88% 37.57%, 72.03% 25.29%, 63.44% 4.46%, 54.20% 11.95%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(14) { --face: #235b3f; --outline: 18.51% 47.66%, 59.89% 58.11%, 57.32% 32.22%, 26.70% 24.49%; }
+.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(15) { --face: #235c40; --outline: 27.97% 30.26%, 56.88% 37.57%, 54.20% 11.95%, 36.56% 7.49%; }
+
+.town-soundtrack {
+  position: fixed;
+  z-index: 5;
+  right: 12px;
+  bottom: 12px;
+  font: 14px system-ui, sans-serif;
+}
+
+.town-soundtrack summary {
+  width: fit-content;
+  margin-left: auto;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+}
+
+.town-soundtrack audio {
+  display: block;
+  width: min(245px, calc(100vw - 24px));
+  margin-top: 6px;
 }
