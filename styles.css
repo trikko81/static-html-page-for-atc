@@ -2,7 +2,8 @@
   box-sizing: border-box;
 }
 body {
-  --terrain-width: min(88vw, 116dvh);
+  --terrain-width: min(88vw, 104dvh);
+  --map-center-y: 60dvh;
   --hover-square: max(calc(100vw / 24), calc(100dvh / 16));
   --cloud-x: clamp(0px, calc((var(--snow-column, 0) - 0.5) * var(--hover-square)), 100vw);
   --snow-width: clamp(0px, calc(var(--cloud-x) - (100vw - var(--terrain-width)) / 2), 100%);
@@ -50,7 +51,7 @@ body {
 }
 .terrain-tile {
   position: fixed;
-  top: 50%;
+  top: var(--map-center-y);
   left: 50%;
   width: var(--terrain-width);
   aspect-ratio: 1.48;
@@ -161,7 +162,7 @@ body:has(.row > i:nth-child(24):hover) { --snow-column: 24; }
 .cloud-bank {
   --bank-width: min(264px, 100vw);
   position: fixed;
-  top: max(64px, calc(50dvh - var(--terrain-width) / 2.96 - 6px));
+  top: max(64px, calc(var(--map-center-y) - var(--terrain-width) / 2.96 - 6px));
   left: 0;
   transform: translateX(clamp(0px, calc(var(--cloud-x) - var(--bank-width) / 2), calc(100vw - var(--bank-width))));
   display: grid;
@@ -319,7 +320,7 @@ body:has(.grid .row > i:hover) .cloud-bank {
     position: fixed;
     z-index: 3;
     left: calc(50vw + var(--terrain-width) * var(--forest-x));
-    top: calc(50dvh + var(--land-height) * var(--forest-y));
+    top: calc(var(--map-center-y) + var(--land-height) * var(--forest-y));
     width: 0;
     height: 0;
     pointer-events: none;
@@ -433,6 +434,346 @@ body:has(.grid .row > i:hover) .cloud-bank {
 .tree-mesh[data-model="Storybook_Plain"] > span:nth-child(14) { --face: #235b3f; --outline: 18.51% 47.66%, 59.89% 58.11%, 57.32% 32.22%, 26.70% 24.49%; }
 .tree-mesh[data-model="Storybook_Plain"] > span:nth-child(15) { --face: #235c40; --outline: 27.97% 30.26%, 56.88% 37.57%, 54.20% 11.95%, 36.56% 7.49%; }
 
+@property --tree-lights {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.santa-flyover,
+.tree-mesh--decorated {
+  display: none;
+}
+
+@supports (opacity: if(style(--winter-phase: 2): 1; else: 0)) and (opacity: calc(1px / 1px)) {
+  body {
+    --flight-time: 9800ms;
+    --santa-width: clamp(165px, 34vw, 425px);
+    --flight-start: calc(var(--dusk-delay) + 3350ms);
+    --flight-left: calc(-1 * var(--santa-width) / 2 - 12px);
+    --flight-right: calc(100vw + var(--santa-width) / 2 + 12px);
+  }
+
+  .santa-flyover {
+    display: block;
+    position: fixed;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    width: var(--santa-width);
+    height: auto;
+    opacity: 0;
+    pointer-events: none;
+    animation: santa-crossing var(--flight-time) linear var(--flight-start) both;
+    animation-play-state: var(--start-planting);
+  }
+
+  .planting-spot {
+    --tree-x: calc(50vw + var(--terrain-width) * var(--forest-x));
+    --santa-passes: calc(var(--flight-start) +
+      (var(--tree-x) - var(--flight-left)) /
+      (var(--flight-right) - var(--flight-left)) * var(--flight-time));
+    animation:
+      plant-tree 720ms linear var(--plant-delay) forwards,
+      light-tree 80ms linear var(--santa-passes) forwards;
+    animation-play-state: var(--start-planting);
+  }
+
+  .tree-mesh--plain {
+    display: if(style(--tree-lights: 1): none; else: block);
+  }
+
+  .tree-mesh--decorated {
+    display: if(style(--tree-lights: 1): block; else: none);
+  }
+}
+
+@keyframes santa-crossing {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--flight-left) - 50%), -4dvh) scaleX(-1);
+  }
+  15%, 88% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--flight-right) - 50%), 65dvh) scaleX(-1);
+  }
+}
+
+@keyframes light-tree {
+  0%, 25% { --tree-lights: 0; }
+  50%, 100% { --tree-lights: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-flyover { animation-name: santa-still; }
+  .planting-spot { animation-duration: 100ms, 80ms; }
+}
+
+@keyframes santa-still {
+  0%, 100% { opacity: 0; transform: translate(calc(50vw - 50%), 8dvh) scaleX(-1); }
+  10%, 90% { opacity: 1; }
+}
+
+.tree-mesh[data-model="Woodland_Decorated"] { --model-width: 0.9365; --model-ratio: 0.9084; --origin-x: -50.00%; --origin-y: -95.75%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(1) { --face: #961e21; --outline: 52.00% 57.61%, 53.98% 55.57%, 53.98% 51.25%, 52.00% 53.29%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(2) { --face: #c12a2e; --outline: 47.04% 52.48%, 52.00% 53.29%, 53.98% 51.25%, 49.02% 50.44%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(3) { --face: #b12529; --outline: 47.04% 56.80%, 52.00% 57.61%, 52.00% 53.29%, 47.04% 52.48%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(4) { --face: #f4b92a; --outline: 24.60% 50.51%, 28.89% 51.82%, 32.07% 50.05%, 27.79% 48.74%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(5) { --face: #bf901e; --outline: 28.89% 56.14%, 32.07% 54.38%, 32.07% 50.05%, 28.89% 51.82%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(6) { --face: #e4ad26; --outline: 24.60% 54.83%, 28.89% 56.14%, 28.89% 51.82%, 24.60% 50.51%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(7) { --face: #bf901e; --outline: 80.88% 60.63%, 82.86% 58.59%, 82.86% 54.27%, 80.88% 56.31%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(8) { --face: #f4b92a; --outline: 75.92% 55.50%, 80.88% 56.31%, 82.86% 54.27%, 77.90% 53.46%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(9) { --face: #dfa925; --outline: 75.92% 59.82%, 80.88% 60.63%, 80.88% 56.31%, 75.92% 55.50%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(10) { --face: #c12a2e; --outline: 48.27% 35.16%, 52.56% 36.47%, 55.74% 34.70%, 51.46% 33.39%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(11) { --face: #961e21; --outline: 52.56% 40.79%, 55.74% 39.03%, 55.74% 34.70%, 52.56% 36.47%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(12) { --face: #b5262a; --outline: 48.27% 39.48%, 52.56% 40.79%, 52.56% 36.47%, 48.27% 35.16%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(13) { --face: #bf901e; --outline: 33.88% 39.11%, 36.48% 37.19%, 36.48% 32.86%, 33.88% 34.78%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(14) { --face: #f4b92a; --outline: 29.22% 33.71%, 33.88% 34.78%, 36.48% 32.86%, 31.82% 31.79%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(15) { --face: #e2ab26; --outline: 29.22% 38.04%, 33.88% 39.11%, 33.88% 34.78%, 29.22% 33.71%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(16) { --face: #c12a2e; --outline: 7.83% 65.84%, 12.11% 67.15%, 15.30% 65.39%, 11.01% 64.08%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(17) { --face: #961e21; --outline: 12.11% 71.48%, 15.30% 69.71%, 15.30% 65.39%, 12.11% 67.15%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(18) { --face: #3e2a1d; --outline: 52.93% 100.00%, 60.32% 94.55%, 59.70% 61.85%, 52.75% 66.97%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(19) { --face: #b5262a; --outline: 7.83% 70.17%, 12.11% 71.48%, 12.11% 67.15%, 7.83% 65.84%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(20) { --face: #4c3325; --outline: 39.68% 96.96%, 52.93% 100.00%, 52.75% 66.97%, 40.30% 64.11%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(21) { --face: #f4b92a; --outline: 70.21% 36.75%, 74.49% 38.06%, 77.68% 36.30%, 73.39% 34.99%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(22) { --face: #bf901e; --outline: 74.49% 42.39%, 77.68% 40.63%, 77.68% 36.30%, 74.49% 38.06%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(23) { --face: #e4ad26; --outline: 70.21% 41.08%, 74.49% 42.39%, 74.49% 38.06%, 70.21% 36.75%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(24) { --face: #523829; --outline: 40.30% 64.11%, 52.75% 66.97%, 59.70% 61.85%, 47.25% 58.99%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(25) { --face: #bf901e; --outline: 89.13% 69.81%, 91.73% 67.90%, 91.73% 63.57%, 89.13% 65.49%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(26) { --face: #f4b92a; --outline: 84.46% 64.42%, 89.13% 65.49%, 91.73% 63.57%, 87.07% 62.50%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(27) { --face: #e2ab26; --outline: 84.46% 68.74%, 89.13% 69.81%, 89.13% 65.49%, 84.46% 64.42%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(28) { --face: #961e21; --outline: 20.92% 51.57%, 23.53% 49.66%, 23.53% 45.33%, 20.92% 47.25%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(29) { --face: #164031; --outline: 13.00% 53.52%, 61.66% 64.69%, 87.00% 46.03%, 38.34% 34.86%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(30) { --face: #c12a2e; --outline: 16.26% 46.18%, 20.92% 47.25%, 23.53% 45.33%, 18.86% 44.26%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(31) { --face: #b32629; --outline: 16.26% 50.50%, 20.92% 51.57%, 20.92% 47.25%, 16.26% 46.18%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(32) { --face: #961e21; --outline: 63.56% 25.27%, 65.61% 23.75%, 65.61% 20.34%, 63.56% 21.85%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(33) { --face: #c12a2e; --outline: 59.88% 21.01%, 63.56% 21.85%, 65.61% 20.34%, 61.93% 19.49%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(34) { --face: #b32629; --outline: 59.88% 24.42%, 63.56% 25.27%, 63.56% 21.85%, 59.88% 21.01%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(35) { --face: #bf901e; --outline: 79.69% 49.45%, 81.66% 47.41%, 81.66% 43.08%, 79.69% 45.12%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(36) { --face: #f4b92a; --outline: 74.73% 44.31%, 79.69% 45.12%, 81.66% 43.08%, 76.70% 42.27%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(37) { --face: #0e3024; --outline: 65.76% 96.79%, 100.00% 71.57%, 87.00% 46.03%, 61.66% 64.69%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(38) { --face: #dfa925; --outline: 74.73% 48.63%, 79.69% 49.45%, 79.69% 45.12%, 74.73% 44.31%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(39) { --face: #c12a2e; --outline: 14.19% 76.10%, 18.48% 77.40%, 21.66% 75.64%, 17.38% 74.33%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(40) { --face: #961e21; --outline: 18.48% 81.73%, 21.66% 79.97%, 21.66% 75.64%, 18.48% 77.40%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(41) { --face: #b5262a; --outline: 14.19% 80.42%, 18.48% 81.73%, 18.48% 77.40%, 14.19% 76.10%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(42) { --face: #1b5039; --outline: 22.51% 33.04%, 58.55% 41.31%, 77.49% 27.36%, 41.45% 19.09%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(43) { --face: #bf901e; --outline: 33.88% 24.77%, 35.44% 23.16%, 35.44% 19.75%, 33.88% 21.36%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(44) { --face: #f4b92a; --outline: 29.96% 20.72%, 33.88% 21.36%, 35.44% 19.75%, 31.52% 19.11%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(45) { --face: #dfa925; --outline: 29.96% 24.13%, 33.88% 24.77%, 33.88% 21.36%, 29.96% 20.72%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(46) { --face: #133d2a; --outline: 61.88% 70.67%, 88.18% 51.30%, 77.49% 27.36%, 58.55% 41.31%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(47) { --face: #153e30; --outline: 0.00% 81.70%, 65.76% 96.79%, 61.66% 64.69%, 13.00% 53.52%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(48) { --face: #961e21; --outline: 28.00% 59.20%, 30.60% 57.28%, 30.60% 52.95%, 28.00% 54.87%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(49) { --face: #c12a2e; --outline: 23.34% 53.80%, 28.00% 54.87%, 30.60% 52.95%, 25.94% 51.88%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(50) { --face: #961e21; --outline: 75.09% 85.78%, 77.69% 83.86%, 77.69% 79.53%, 75.09% 81.45%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(51) { --face: #c12a2e; --outline: 70.42% 80.38%, 75.09% 81.45%, 77.69% 79.53%, 73.03% 78.46%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(52) { --face: #b32629; --outline: 23.34% 58.13%, 28.00% 59.20%, 28.00% 54.87%, 23.34% 53.80%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(53) { --face: #b32629; --outline: 70.42% 84.71%, 75.09% 85.78%, 75.09% 81.45%, 70.42% 80.38%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(54) { --face: #1a4d37; --outline: 11.82% 59.18%, 61.88% 70.67%, 58.55% 41.31%, 22.51% 33.04%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(55) { --face: #1a4831; --outline: 58.00% 45.00%, 76.35% 31.48%, 66.60% 7.48%, 55.04% 16.00%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(56) { --face: #255f42; --outline: 33.40% 11.03%, 55.04% 16.00%, 66.60% 7.48%, 44.96% 2.52%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(57) { --face: #961e21; --outline: 68.98% 62.43%, 70.95% 60.39%, 70.95% 56.06%, 68.98% 58.10%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(58) { --face: #c12a2e; --outline: 64.02% 57.29%, 68.98% 58.10%, 70.95% 56.06%, 65.99% 55.25%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(59) { --face: #f4b92a; --outline: 44.50% 78.07%, 48.78% 79.37%, 51.97% 77.61%, 47.68% 76.30%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(60) { --face: #bf901e; --outline: 48.78% 83.70%, 51.97% 81.94%, 51.97% 77.61%, 48.78% 79.37%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(61) { --face: #b12529; --outline: 64.02% 61.62%, 68.98% 62.43%, 68.98% 58.10%, 64.02% 57.29%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(62) { --face: #e4ad26; --outline: 44.50% 82.39%, 48.78% 83.70%, 48.78% 79.37%, 44.50% 78.07%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(63) { --face: #ecb328; --outline: 44.10% 8.59%, 46.71% 12.37%, 47.63% 3.49%, 45.75% 0.77%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(64) { --face: #f4b92a; --outline: 59.95% 27.34%, 63.33% 28.37%, 65.84% 26.98%, 62.46% 25.95%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(65) { --face: #bf901e; --outline: 63.33% 31.79%, 65.84% 30.40%, 65.84% 26.98%, 63.33% 28.37%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(66) { --face: #f4b92a; --outline: 47.63% 3.49%, 54.25% 2.72%, 52.37% 0.00%, 45.75% 0.77%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(67) { --face: #e4ad26; --outline: 59.95% 30.75%, 63.33% 31.79%, 63.33% 28.37%, 59.95% 27.34%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(68) { --face: #235b3f; --outline: 23.65% 37.12%, 58.00% 45.00%, 55.04% 16.00%, 33.40% 11.03%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(69) { --face: #d19e22; --outline: 46.71% 12.37%, 55.90% 11.30%, 54.25% 2.72%, 47.63% 3.49%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(70) { --face: #961e21; --outline: 46.68% 37.92%, 48.24% 36.31%, 48.24% 32.89%, 46.68% 34.50%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(71) { --face: #bf901e; --outline: 51.11% 59.93%, 53.72% 58.01%, 53.72% 53.68%, 51.11% 55.60%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(72) { --face: #c12a2e; --outline: 42.76% 33.86%, 46.68% 34.50%, 48.24% 32.89%, 44.32% 32.25%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(73) { --face: #f4b92a; --outline: 46.45% 54.53%, 51.11% 55.60%, 53.72% 53.68%, 49.05% 52.61%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(74) { --face: #b12529; --outline: 42.76% 37.28%, 46.68% 37.92%, 46.68% 34.50%, 42.76% 33.86%; }
+.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(75) { --face: #e2ab26; --outline: 46.45% 58.86%, 51.11% 59.93%, 51.11% 55.60%, 46.45% 54.53%; }
+.tree-mesh[data-model="Alpine_Decorated"] { --model-width: 0.7718; --model-ratio: 0.6376; --origin-x: -50.00%; --origin-y: -97.05%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(1) { --face: #961e21; --outline: 52.28% 65.43%, 54.68% 63.69%, 54.68% 60.01%, 52.28% 61.74%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(2) { --face: #c12a2e; --outline: 46.26% 61.05%, 52.28% 61.74%, 54.68% 60.01%, 48.66% 59.32%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(3) { --face: #b12529; --outline: 46.26% 64.74%, 52.28% 65.43%, 52.28% 61.74%, 46.26% 61.05%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(4) { --face: #f4b92a; --outline: 23.03% 59.00%, 28.23% 60.11%, 32.10% 58.61%, 26.90% 57.49%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(5) { --face: #bf901e; --outline: 28.23% 63.79%, 32.10% 62.29%, 32.10% 58.61%, 28.23% 60.11%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(6) { --face: #e4ad26; --outline: 23.03% 62.68%, 28.23% 63.79%, 28.23% 60.11%, 23.03% 59.00%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(7) { --face: #bf901e; --outline: 81.40% 66.94%, 83.80% 65.21%, 83.80% 61.52%, 81.40% 63.26%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(8) { --face: #f4b92a; --outline: 75.38% 62.57%, 81.40% 63.26%, 83.80% 61.52%, 77.78% 60.83%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(9) { --face: #dfa925; --outline: 75.38% 66.25%, 81.40% 66.94%, 81.40% 63.26%, 75.38% 62.57%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(10) { --face: #c12a2e; --outline: 47.56% 45.67%, 52.76% 46.78%, 56.62% 45.28%, 51.42% 44.17%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(11) { --face: #961e21; --outline: 52.76% 50.47%, 56.62% 48.97%, 56.62% 45.28%, 52.76% 46.78%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(12) { --face: #b5262a; --outline: 47.56% 49.35%, 52.76% 50.47%, 52.76% 46.78%, 47.56% 45.67%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(13) { --face: #3e2a1d; --outline: 52.89% 100.00%, 60.21% 96.22%, 59.59% 68.36%, 52.72% 71.91%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(14) { --face: #bf901e; --outline: 32.75% 48.65%, 35.91% 47.02%, 35.91% 43.33%, 32.75% 44.97%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(15) { --face: #f4b92a; --outline: 27.10% 44.06%, 32.75% 44.97%, 35.91% 43.33%, 30.25% 42.42%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(16) { --face: #c12a2e; --outline: 6.56% 70.29%, 11.76% 71.40%, 15.63% 69.90%, 10.43% 68.79%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(17) { --face: #961e21; --outline: 11.76% 75.08%, 15.63% 73.58%, 15.63% 69.90%, 11.76% 71.40%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(18) { --face: #e2ab26; --outline: 27.10% 47.74%, 32.75% 48.65%, 32.75% 44.97%, 27.10% 44.06%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(19) { --face: #b5262a; --outline: 6.56% 73.97%, 11.76% 75.08%, 11.76% 71.40%, 6.56% 70.29%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(20) { --face: #4b3325; --outline: 39.79% 97.89%, 52.89% 100.00%, 52.72% 71.91%, 40.41% 69.93%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(21) { --face: #523829; --outline: 40.41% 69.93%, 52.72% 71.91%, 59.59% 68.36%, 47.28% 66.37%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(22) { --face: #f4b92a; --outline: 71.05% 46.34%, 76.25% 47.46%, 80.11% 45.95%, 74.91% 44.84%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(23) { --face: #bf901e; --outline: 76.25% 51.14%, 80.11% 49.64%, 80.11% 45.95%, 76.25% 47.46%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(24) { --face: #e4ad26; --outline: 71.05% 50.02%, 76.25% 51.14%, 76.25% 47.46%, 71.05% 46.34%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(25) { --face: #bf901e; --outline: 89.96% 73.61%, 93.12% 71.97%, 93.12% 68.29%, 89.96% 69.92%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(26) { --face: #f4b92a; --outline: 84.30% 69.01%, 89.96% 69.92%, 93.12% 68.29%, 87.46% 67.38%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(27) { --face: #e2ab26; --outline: 84.30% 72.70%, 89.96% 73.61%, 89.96% 69.92%, 84.30% 69.01%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(28) { --face: #961e21; --outline: 18.99% 58.49%, 22.15% 56.86%, 22.15% 53.17%, 18.99% 54.81%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(29) { --face: #164031; --outline: 11.50% 59.38%, 62.40% 67.58%, 88.50% 54.08%, 37.60% 45.89%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(30) { --face: #c12a2e; --outline: 13.33% 53.89%, 18.99% 54.81%, 22.15% 53.17%, 16.49% 52.26%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(31) { --face: #b32629; --outline: 13.33% 57.58%, 18.99% 58.49%, 18.99% 54.81%, 13.33% 53.89%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(32) { --face: #961e21; --outline: 66.00% 36.98%, 68.49% 35.69%, 68.49% 32.78%, 66.00% 34.07%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(33) { --face: #c12a2e; --outline: 61.53% 33.35%, 66.00% 34.07%, 68.49% 32.78%, 64.02% 32.06%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(34) { --face: #b32629; --outline: 61.53% 36.26%, 66.00% 36.98%, 66.00% 34.07%, 61.53% 33.35%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(35) { --face: #0e3024; --outline: 66.10% 93.31%, 100.00% 75.78%, 88.50% 54.08%, 62.40% 67.58%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(36) { --face: #c12a2e; --outline: 13.27% 77.62%, 18.47% 78.73%, 22.33% 77.23%, 17.13% 76.12%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(37) { --face: #961e21; --outline: 18.47% 82.42%, 22.33% 80.91%, 22.33% 77.23%, 18.47% 78.73%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(38) { --face: #bf901e; --outline: 82.03% 56.44%, 84.43% 54.70%, 84.43% 51.02%, 82.03% 52.76%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(39) { --face: #b5262a; --outline: 13.27% 81.30%, 18.47% 82.42%, 18.47% 78.73%, 13.27% 77.62%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(40) { --face: #f4b92a; --outline: 76.01% 52.07%, 82.03% 52.76%, 84.43% 51.02%, 78.41% 50.33%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(41) { --face: #dfa925; --outline: 76.01% 55.75%, 82.03% 56.44%, 82.03% 52.76%, 76.01% 52.07%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(42) { --face: #bf901e; --outline: 30.64% 36.49%, 32.53% 35.12%, 32.53% 32.21%, 30.64% 33.58%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(43) { --face: #f4b92a; --outline: 25.89% 33.04%, 30.64% 33.58%, 32.53% 32.21%, 27.78% 31.67%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(44) { --face: #1b5039; --outline: 20.66% 41.76%, 59.24% 47.98%, 79.34% 37.59%, 40.76% 31.37%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(45) { --face: #dfa925; --outline: 25.89% 35.95%, 30.64% 36.49%, 30.64% 33.58%, 25.89% 33.04%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(46) { --face: #143d2f; --outline: 0.00% 82.66%, 66.10% 93.31%, 62.40% 67.58%, 11.50% 59.38%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(47) { --face: #961e21; --outline: 75.92% 85.29%, 79.08% 83.66%, 79.08% 79.97%, 75.92% 81.61%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(48) { --face: #c12a2e; --outline: 70.26% 80.69%, 75.92% 81.61%, 79.08% 79.97%, 73.42% 79.06%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(49) { --face: #133d2a; --outline: 62.84% 73.31%, 90.76% 58.87%, 79.34% 37.59%, 59.24% 47.98%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(50) { --face: #b32629; --outline: 70.26% 84.38%, 75.92% 85.29%, 75.92% 81.61%, 70.26% 80.69%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(51) { --face: #961e21; --outline: 26.65% 64.23%, 29.81% 62.60%, 29.81% 58.91%, 26.65% 60.54%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(52) { --face: #c12a2e; --outline: 21.00% 59.63%, 26.65% 60.54%, 29.81% 58.91%, 24.15% 58.00%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(53) { --face: #bf901e; --outline: 54.73% 18.45%, 56.63% 17.08%, 56.63% 14.17%, 54.73% 15.55%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(54) { --face: #f4b92a; --outline: 49.98% 15.00%, 54.73% 15.55%, 56.63% 14.17%, 51.87% 13.63%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(55) { --face: #c12a2e; --outline: 35.11% 19.01%, 39.22% 19.89%, 42.27% 18.70%, 38.16% 17.82%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(56) { --face: #961e21; --outline: 39.22% 22.80%, 42.27% 21.61%, 42.27% 18.70%, 39.22% 19.89%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(57) { --face: #b32629; --outline: 21.00% 63.32%, 26.65% 64.23%, 26.65% 60.54%, 21.00% 59.63%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(58) { --face: #b5262a; --outline: 35.11% 21.92%, 39.22% 22.80%, 39.22% 19.89%, 35.11% 19.01%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(59) { --face: #dfa925; --outline: 49.98% 17.91%, 54.73% 18.45%, 54.73% 15.55%, 49.98% 15.00%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(60) { --face: #f4b92a; --outline: 43.64% 78.49%, 48.84% 79.60%, 52.70% 78.10%, 47.50% 76.99%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(61) { --face: #bf901e; --outline: 48.84% 83.29%, 52.70% 81.79%, 52.70% 78.10%, 48.84% 79.60%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(62) { --face: #e4ad26; --outline: 43.64% 82.17%, 48.84% 83.29%, 48.84% 79.60%, 43.64% 78.49%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(63) { --face: #1a4d37; --outline: 9.24% 64.68%, 62.84% 73.31%, 59.24% 47.98%, 20.66% 41.76%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(64) { --face: #961e21; --outline: 70.67% 66.67%, 73.07% 64.93%, 73.07% 61.25%, 70.67% 62.98%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(65) { --face: #c12a2e; --outline: 64.65% 62.29%, 70.67% 62.98%, 73.07% 61.25%, 67.05% 60.55%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(66) { --face: #255f42; --outline: 29.00% 25.30%, 56.54% 29.74%, 71.00% 22.26%, 43.46% 17.82%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(67) { --face: #1a4831; --outline: 59.61% 53.09%, 80.88% 42.09%, 71.00% 22.26%, 56.54% 29.74%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(68) { --face: #b12529; --outline: 64.65% 65.97%, 70.67% 66.67%, 70.67% 62.98%, 64.65% 62.29%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(69) { --face: #f4b92a; --outline: 62.11% 38.65%, 66.21% 39.53%, 69.27% 38.35%, 65.16% 37.47%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(70) { --face: #bf901e; --outline: 66.21% 42.44%, 69.27% 41.26%, 69.27% 38.35%, 66.21% 39.53%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(71) { --face: #961e21; --outline: 65.97% 27.00%, 68.46% 25.71%, 68.46% 22.81%, 65.97% 24.10%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(72) { --face: #c12a2e; --outline: 61.50% 23.38%, 65.97% 24.10%, 68.46% 22.81%, 63.99% 22.09%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(73) { --face: #bf901e; --outline: 51.40% 64.25%, 54.55% 62.62%, 54.55% 58.94%, 51.40% 60.57%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(74) { --face: #f4b92a; --outline: 45.74% 59.66%, 51.40% 60.57%, 54.55% 58.94%, 48.90% 58.03%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(75) { --face: #e4ad26; --outline: 62.11% 41.56%, 66.21% 42.44%, 66.21% 39.53%, 62.11% 38.65%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(76) { --face: #b32629; --outline: 61.50% 26.28%, 65.97% 27.00%, 65.97% 24.10%, 61.50% 23.38%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(77) { --face: #235b3f; --outline: 19.12% 46.57%, 59.61% 53.09%, 56.54% 29.74%, 29.00% 25.30%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(78) { --face: #e2ab26; --outline: 45.74% 63.34%, 51.40% 64.25%, 51.40% 60.57%, 45.74% 59.66%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(79) { --face: #961e21; --outline: 46.14% 47.43%, 48.03% 46.06%, 48.03% 43.15%, 46.14% 44.52%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(80) { --face: #c12a2e; --outline: 41.39% 43.98%, 46.14% 44.52%, 48.03% 43.15%, 43.28% 42.60%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(81) { --face: #b12529; --outline: 41.39% 46.88%, 46.14% 47.43%, 46.14% 44.52%, 41.39% 43.98%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(82) { --face: #1a4831; --outline: 56.35% 35.03%, 71.64% 27.12%, 62.33% 6.92%, 53.62% 11.42%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(83) { --face: #255f42; --outline: 37.67% 8.85%, 53.62% 11.42%, 62.33% 6.92%, 46.38% 4.35%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(84) { --face: #f4b92a; --outline: 36.40% 21.63%, 40.51% 22.51%, 43.56% 21.33%, 39.45% 20.44%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(85) { --face: #bf901e; --outline: 40.51% 25.42%, 43.56% 24.23%, 43.56% 21.33%, 40.51% 22.51%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(86) { --face: #e4ad26; --outline: 36.40% 24.54%, 40.51% 25.42%, 40.51% 22.51%, 36.40% 21.63%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(87) { --face: #235a3f; --outline: 28.36% 30.52%, 56.35% 35.03%, 53.62% 11.42%, 37.67% 8.85%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(88) { --face: #ecb328; --outline: 42.84% 7.31%, 46.00% 10.53%, 47.12% 2.97%, 44.85% 0.66%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(89) { --face: #f4b92a; --outline: 47.12% 2.97%, 55.15% 2.32%, 52.88% 0.00%, 44.85% 0.66%; }
+.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(90) { --face: #d19e22; --outline: 46.00% 10.53%, 57.16% 9.62%, 55.15% 2.32%, 47.12% 2.97%; }
+.tree-mesh[data-model="Storybook_Decorated"] { --model-width: 1.0331; --model-ratio: 0.9682; --origin-x: -50.00%; --origin-y: -95.59%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(1) { --face: #961e21; --outline: 51.32% 59.62%, 53.11% 57.65%, 53.11% 53.48%, 51.32% 55.45%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(2) { --face: #c12a2e; --outline: 46.82% 54.66%, 51.32% 55.45%, 53.11% 53.48%, 48.61% 52.69%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(3) { --face: #b12529; --outline: 46.82% 58.84%, 51.32% 59.62%, 51.32% 55.45%, 46.82% 54.66%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(4) { --face: #f4b92a; --outline: 23.78% 53.64%, 27.67% 54.90%, 30.56% 53.20%, 26.67% 51.94%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(5) { --face: #bf901e; --outline: 27.67% 59.08%, 30.56% 57.38%, 30.56% 53.20%, 27.67% 54.90%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(6) { --face: #e4ad26; --outline: 23.78% 57.82%, 27.67% 59.08%, 27.67% 54.90%, 23.78% 53.64%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(7) { --face: #c12a2e; --outline: 48.81% 40.98%, 52.70% 42.25%, 55.58% 40.54%, 51.70% 39.28%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(8) { --face: #961e21; --outline: 52.70% 46.43%, 55.58% 44.72%, 55.58% 40.54%, 52.70% 42.25%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(9) { --face: #b5262a; --outline: 48.81% 45.16%, 52.70% 46.43%, 52.70% 42.25%, 48.81% 40.98%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(10) { --face: #bf901e; --outline: 80.76% 64.12%, 82.55% 62.15%, 82.55% 57.97%, 80.76% 59.94%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(11) { --face: #f4b92a; --outline: 76.27% 59.16%, 80.76% 59.94%, 82.55% 57.97%, 78.06% 57.19%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(12) { --face: #dfa925; --outline: 76.27% 63.34%, 80.76% 64.12%, 80.76% 59.94%, 76.27% 59.16%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(13) { --face: #bf901e; --outline: 32.01% 45.56%, 34.37% 43.71%, 34.37% 39.53%, 32.01% 41.39%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(14) { --face: #f4b92a; --outline: 27.79% 40.35%, 32.01% 41.39%, 34.37% 39.53%, 30.15% 38.50%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(15) { --face: #e2ab26; --outline: 27.79% 44.53%, 32.01% 45.56%, 32.01% 41.39%, 27.79% 40.35%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(16) { --face: #c12a2e; --outline: 7.64% 68.42%, 11.52% 69.68%, 14.41% 67.98%, 10.52% 66.71%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(17) { --face: #961e21; --outline: 11.52% 73.86%, 14.41% 72.16%, 14.41% 67.98%, 11.52% 69.68%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(18) { --face: #b5262a; --outline: 7.64% 72.59%, 11.52% 73.86%, 11.52% 69.68%, 7.64% 68.42%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(19) { --face: #f4b92a; --outline: 72.34% 43.79%, 76.23% 45.06%, 79.12% 43.36%, 75.23% 42.09%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(20) { --face: #bf901e; --outline: 76.23% 49.24%, 79.12% 47.54%, 79.12% 43.36%, 76.23% 45.06%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(21) { --face: #e4ad26; --outline: 72.34% 47.97%, 76.23% 49.24%, 76.23% 45.06%, 72.34% 43.79%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(22) { --face: #3e2a1d; --outline: 52.85% 100.00%, 60.05% 94.35%, 59.45% 62.75%, 52.68% 68.07%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(23) { --face: #4c3325; --outline: 39.95% 96.84%, 52.85% 100.00%, 52.68% 68.07%, 40.55% 65.10%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(24) { --face: #961e21; --outline: 66.07% 36.15%, 67.93% 34.69%, 67.93% 31.39%, 66.07% 32.85%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(25) { --face: #c12a2e; --outline: 62.73% 32.03%, 66.07% 32.85%, 67.93% 31.39%, 64.60% 30.57%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(26) { --face: #b32629; --outline: 62.73% 35.33%, 66.07% 36.15%, 66.07% 32.85%, 62.73% 32.03%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(27) { --face: #523829; --outline: 40.55% 65.10%, 52.68% 68.07%, 59.45% 62.75%, 47.32% 59.78%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(28) { --face: #bf901e; --outline: 89.73% 74.12%, 92.09% 72.27%, 92.09% 68.09%, 89.73% 69.94%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(29) { --face: #f4b92a; --outline: 85.51% 68.91%, 89.73% 69.94%, 92.09% 68.09%, 87.87% 67.05%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(30) { --face: #e2ab26; --outline: 85.51% 73.08%, 89.73% 74.12%, 89.73% 69.94%, 85.51% 68.91%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(31) { --face: #961e21; --outline: 18.56% 58.61%, 20.92% 56.76%, 20.92% 52.58%, 18.56% 54.43%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(32) { --face: #c12a2e; --outline: 14.33% 53.40%, 18.56% 54.43%, 20.92% 52.58%, 16.69% 51.54%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(33) { --face: #164031; --outline: 11.00% 61.15%, 63.05% 73.88%, 89.00% 53.50%, 36.95% 40.77%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(34) { --face: #b32629; --outline: 14.33% 57.58%, 18.56% 58.61%, 18.56% 54.43%, 14.33% 53.40%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(35) { --face: #bf901e; --outline: 29.51% 36.97%, 30.93% 35.42%, 30.93% 32.12%, 29.51% 33.68%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(36) { --face: #bf901e; --outline: 81.95% 57.61%, 83.74% 55.64%, 83.74% 51.46%, 81.95% 53.43%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(37) { --face: #f4b92a; --outline: 25.97% 33.06%, 29.51% 33.68%, 30.93% 32.12%, 27.38% 31.50%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(38) { --face: #f4b92a; --outline: 77.46% 52.65%, 81.95% 53.43%, 83.74% 51.46%, 79.25% 50.68%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(39) { --face: #dfa925; --outline: 25.97% 36.35%, 29.51% 36.97%, 29.51% 33.68%, 25.97% 33.06%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(40) { --face: #bf901e; --outline: 54.23% 17.87%, 55.64% 16.32%, 55.64% 13.02%, 54.23% 14.57%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(41) { --face: #dfa925; --outline: 77.46% 56.83%, 81.95% 57.61%, 81.95% 53.43%, 77.46% 52.65%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(42) { --face: #f4b92a; --outline: 50.68% 13.95%, 54.23% 14.57%, 55.64% 13.02%, 52.09% 12.40%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(43) { --face: #dfa925; --outline: 50.68% 17.25%, 54.23% 17.87%, 54.23% 14.57%, 50.68% 13.95%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(44) { --face: #c12a2e; --outline: 35.62% 18.36%, 38.69% 19.35%, 40.96% 18.01%, 37.90% 17.01%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(45) { --face: #961e21; --outline: 38.69% 22.65%, 40.96% 21.31%, 40.96% 18.01%, 38.69% 19.35%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(46) { --face: #b5262a; --outline: 35.62% 21.65%, 38.69% 22.65%, 38.69% 19.35%, 35.62% 18.36%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(47) { --face: #1b5039; --outline: 18.34% 43.60%, 59.97% 53.78%, 81.66% 36.75%, 40.03% 26.56%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(48) { --face: #0e3024; --outline: 66.73% 99.23%, 100.00% 73.10%, 89.00% 53.50%, 63.05% 73.88%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(49) { --face: #c12a2e; --outline: 14.62% 79.39%, 18.50% 80.65%, 21.39% 78.95%, 17.50% 77.69%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(50) { --face: #961e21; --outline: 18.50% 84.83%, 21.39% 83.13%, 21.39% 78.95%, 18.50% 80.65%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(51) { --face: #b5262a; --outline: 14.62% 83.57%, 18.50% 84.83%, 18.50% 80.65%, 14.62% 79.39%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(52) { --face: #133d2a; --outline: 62.79% 79.18%, 90.60% 57.34%, 81.66% 36.75%, 59.97% 53.78%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(53) { --face: #255f42; --outline: 26.70% 26.87%, 57.32% 34.36%, 73.30% 21.81%, 42.68% 14.32%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(54) { --face: #961e21; --outline: 26.32% 67.44%, 28.68% 65.59%, 28.68% 61.41%, 26.32% 63.26%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(55) { --face: #c12a2e; --outline: 22.09% 62.23%, 26.32% 63.26%, 28.68% 61.41%, 24.45% 60.38%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(56) { --face: #153e30; --outline: 0.00% 82.90%, 66.73% 99.23%, 63.05% 73.88%, 11.00% 61.15%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(57) { --face: #b32629; --outline: 22.09% 66.41%, 26.32% 67.44%, 26.32% 63.26%, 22.09% 62.23%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(58) { --face: #961e21; --outline: 75.94% 89.47%, 78.30% 87.62%, 78.30% 83.44%, 75.94% 85.29%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(59) { --face: #c12a2e; --outline: 71.71% 84.26%, 75.94% 85.29%, 78.30% 83.44%, 74.07% 82.41%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(60) { --face: #1a4831; --outline: 59.89% 59.43%, 81.49% 42.47%, 73.30% 21.81%, 57.32% 34.36%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(61) { --face: #b32629; --outline: 71.71% 88.44%, 75.94% 89.47%, 75.94% 85.29%, 71.71% 84.26%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(62) { --face: #961e21; --outline: 66.08% 29.24%, 67.94% 27.78%, 67.94% 24.48%, 66.08% 25.94%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(63) { --face: #c12a2e; --outline: 62.74% 25.12%, 66.08% 25.94%, 67.94% 24.48%, 64.61% 23.66%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(64) { --face: #b32629; --outline: 62.74% 28.42%, 66.08% 29.24%, 66.08% 25.94%, 62.74% 25.12%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(65) { --face: #1a4e37; --outline: 9.40% 66.12%, 62.79% 79.18%, 59.97% 53.78%, 18.34% 43.60%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(66) { --face: #961e21; --outline: 70.38% 71.12%, 72.17% 69.15%, 72.17% 64.97%, 70.38% 66.94%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(67) { --face: #c12a2e; --outline: 65.88% 66.15%, 70.38% 66.94%, 72.17% 64.97%, 67.67% 64.18%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(68) { --face: #f4b92a; --outline: 63.70% 42.04%, 66.76% 43.04%, 69.04% 41.69%, 65.97% 40.69%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(69) { --face: #bf901e; --outline: 66.76% 46.34%, 69.04% 44.99%, 69.04% 41.69%, 66.76% 43.04%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(70) { --face: #255f42; --outline: 36.56% 10.42%, 54.20% 14.73%, 63.44% 7.47%, 45.80% 3.16%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(71) { --face: #1a4831; --outline: 56.88% 39.54%, 72.03% 27.65%, 63.44% 7.47%, 54.20% 14.73%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(72) { --face: #e4ad26; --outline: 63.70% 45.34%, 66.76% 46.34%, 66.76% 43.04%, 63.70% 42.04%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(73) { --face: #b12529; --outline: 65.88% 70.33%, 70.38% 71.12%, 70.38% 66.94%, 65.88% 66.15%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(74) { --face: #f4b92a; --outline: 45.23% 82.97%, 49.12% 84.23%, 52.00% 82.53%, 48.12% 81.26%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(75) { --face: #bf901e; --outline: 49.12% 88.41%, 52.00% 86.71%, 52.00% 82.53%, 49.12% 84.23%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(76) { --face: #235b3f; --outline: 18.51% 49.31%, 59.89% 59.43%, 57.32% 34.36%, 26.70% 26.87%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(77) { --face: #e4ad26; --outline: 45.23% 87.15%, 49.12% 88.41%, 49.12% 84.23%, 45.23% 82.97%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(78) { --face: #ecb328; --outline: 44.65% 8.30%, 47.02% 11.95%, 47.85% 3.38%, 46.15% 0.75%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(79) { --face: #961e21; --outline: 45.66% 52.38%, 47.08% 50.83%, 47.08% 47.53%, 45.66% 49.08%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(80) { --face: #f4b92a; --outline: 37.23% 24.07%, 40.29% 25.07%, 42.57% 23.73%, 39.51% 22.73%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(81) { --face: #bf901e; --outline: 40.29% 28.37%, 42.57% 27.03%, 42.57% 23.73%, 40.29% 25.07%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(82) { --face: #c12a2e; --outline: 42.11% 48.46%, 45.66% 49.08%, 47.08% 47.53%, 43.53% 46.91%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(83) { --face: #f4b92a; --outline: 47.85% 3.38%, 53.85% 2.63%, 52.15% 0.00%, 46.15% 0.75%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(84) { --face: #e4ad26; --outline: 37.23% 27.37%, 40.29% 28.37%, 40.29% 25.07%, 37.23% 24.07%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(85) { --face: #b12529; --outline: 42.11% 51.76%, 45.66% 52.38%, 45.66% 49.08%, 42.11% 48.46%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(86) { --face: #235c40; --outline: 27.97% 32.47%, 56.88% 39.54%, 54.20% 14.73%, 36.56% 10.42%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(87) { --face: #d19e22; --outline: 47.02% 11.95%, 55.35% 10.91%, 53.85% 2.63%, 47.85% 3.38%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(88) { --face: #bf901e; --outline: 50.83% 69.49%, 53.19% 67.63%, 53.19% 63.45%, 50.83% 65.31%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(89) { --face: #f4b92a; --outline: 46.60% 64.27%, 50.83% 65.31%, 53.19% 63.45%, 48.96% 62.42%; }
+.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(90) { --face: #e2ab26; --outline: 46.60% 68.45%, 50.83% 69.49%, 50.83% 65.31%, 46.60% 64.27%; }
+
 .town-soundtrack {
   position: fixed;
   z-index: 5;
@@ -455,4 +796,30 @@ body:has(.grid .row > i:hover) .cloud-bank {
   display: block;
   width: min(245px, calc(100vw - 24px));
   margin-top: 6px;
+}
+
+/* Presents start near the back of the sleigh, one at a time. */
+.santa-gift {
+  position: fixed;
+  z-index: 5;
+  left: calc(var(--flight-left) + (var(--flight-right) - var(--flight-left)) * var(--drop-at) - var(--santa-width) * .32);
+  top: calc(-8dvh + 69dvh * var(--drop-at) + var(--santa-width) * .18);
+  width: clamp(18px, 2.2vw, 30px);
+  aspect-ratio: 1;
+  background: url("./pixel-gift-sprites.png") var(--gift-x) top / 400% 400% no-repeat;
+  image-rendering: pixelated;
+  opacity: 0;
+  pointer-events: none;
+  animation: gift-drop 2400ms linear calc(var(--flight-start) + var(--flight-time) * var(--drop-at)) both;
+  animation-play-state: var(--start-planting, paused);
+}
+
+@keyframes gift-drop {
+  0% { opacity: 0; transform: translateY(0); }
+  8%, 78% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(90px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-gift { display: none; }
 }
