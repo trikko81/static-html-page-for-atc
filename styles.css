@@ -247,12 +247,18 @@ body:has(.grid .row > i:hover) .cloud-bank {
 /* Planting begins after the last strip of snow has settled. */
 @property --winter-trigger {
   syntax: "<integer>";
-  inherits: false;
+  inherits: true;
   initial-value: 0;
 }
 
 @property --winter-phase {
   syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --winter-clock {
+  syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }
@@ -266,9 +272,17 @@ body:has(.grid .row > i:hover) .cloud-bank {
     --last-tile-x: calc(50vw + var(--terrain-width) * 5 / 12);
     --at-last-tile: clamp(0, round(up, calc((var(--cloud-x) + var(--hover-square) / 2 - var(--last-tile-x)) / 1px), 1), 1);
     --winter-trigger: var(--at-last-tile);
-    transition: --winter-trigger 0s calc((1 - var(--at-last-tile)) * 2700ms);
-    animation: winter-to-planting 2500ms steps(1, end) forwards;
-    animation-play-state: if(style(--winter-trigger: 1): running; else: paused);
+    /* Keep the sweep running if the pointer leaves after reaching the last tile. */
+    transition: --winter-trigger 1ms step-end calc((1 - var(--at-last-tile)) * 86400s);
+  }
+
+  .winter-scene {
+    --winter-clock: var(--winter-trigger);
+    transition: --winter-clock 2650ms linear;
+  }
+
+  .winter-scene > * {
+    --winter-phase: calc(clamp(0, round(down, var(--winter-clock) / .45, 1), 1) + round(down, var(--winter-clock), 1));
   }
 
   .cloud-bank {
@@ -284,12 +298,6 @@ body:has(.grid .row > i:hover) .cloud-bank {
 
 }
 
-@keyframes winter-to-planting {
-  0% { --winter-phase: 0; }
-  48% { --winter-phase: 1; }
-  100% { --winter-phase: 2; }
-}
-
 @property --tree-growth {
   syntax: "<number>";
   inherits: false;
@@ -302,7 +310,11 @@ body:has(.grid .row > i:hover) .cloud-bank {
 
 @supports (opacity: if(style(--winter-phase: 2): 1; else: 0)) {
   body {
-    --dusk-delay: 1879ms;
+    --plant-duration: 980ms;
+    --dusk-delay: 2400ms;
+  }
+
+  .winter-scene > * {
     --start-planting: if(style(--winter-phase: 2): running; else: paused);
   }
 
@@ -325,7 +337,7 @@ body:has(.grid .row > i:hover) .cloud-bank {
     height: 0;
     pointer-events: none;
     --growth: var(--tree-growth);
-    animation: plant-tree 720ms linear var(--plant-delay) forwards;
+    animation: plant-tree var(--plant-duration) linear var(--plant-delay) forwards;
     animation-play-state: var(--start-planting);
   }
 
@@ -368,8 +380,12 @@ body:has(.grid .row > i:hover) .cloud-bank {
 }
 
 @keyframes plant-tree {
-  from { --tree-growth: 0; }
-  to { --tree-growth: 1; }
+  0% { --tree-growth: 0; }
+  30% {
+    --tree-growth: .42;
+    animation-timing-function: ease-in-out;
+  }
+  100% { --tree-growth: 1; }
 }
 
 @keyframes terrain-dusk {
@@ -441,6 +457,8 @@ body:has(.grid .row > i:hover) .cloud-bank {
     --flight-time: 9800ms;
     --santa-width: clamp(165px, 34vw, 425px);
     --flight-start: calc(var(--dusk-delay) + 3350ms);
+    --flight-top: -4dvh;
+    --flight-rise: 69dvh;
     --flight-left: calc(-1 * var(--santa-width) / 2 - 12px);
     --flight-right: calc(100vw + var(--santa-width) / 2 + 12px);
   }
@@ -465,7 +483,7 @@ body:has(.grid .row > i:hover) .cloud-bank {
     --gift-lights-at: calc(var(--flight-start) +
       var(--flight-time) * (.240 + var(--gift-step) * .043) + 650ms);
     animation:
-      plant-tree 720ms linear var(--plant-delay) forwards,
+      plant-tree var(--plant-duration) linear var(--plant-delay) forwards,
       light-tree 80ms linear var(--gift-lights-at) forwards;
     animation-play-state: var(--start-planting);
   }
@@ -482,12 +500,12 @@ body:has(.grid .row > i:hover) .cloud-bank {
 @keyframes santa-crossing {
   0% {
     opacity: 0;
-    transform: translate(calc(var(--flight-left) - 50%), -4dvh) scaleX(-1);
+    transform: translate(calc(var(--flight-left) - 50%), var(--flight-top)) scaleX(-1);
   }
   15%, 88% { opacity: 1; }
   100% {
     opacity: 0;
-    transform: translate(calc(var(--flight-right) - 50%), 65dvh) scaleX(-1);
+    transform: translate(calc(var(--flight-right) - 50%), calc(var(--flight-top) + var(--flight-rise))) scaleX(-1);
   }
 }
 
@@ -535,9 +553,11 @@ body:has(.grid .row > i:hover) .cloud-bank {
 .santa-gift {
   position: fixed;
   z-index: 5;
-  left: calc(var(--flight-left) + (var(--flight-right) - var(--flight-left)) * var(--drop-at) - var(--santa-width) * .32);
-  top: calc(-8dvh + 69dvh * var(--drop-at) + var(--santa-width) * .18);
-  width: clamp(18px, 2.2vw, 30px);
+  --gift-size: clamp(18px, 2.2vw, 30px);
+  /* Release from the rear of the mirrored sleigh sprite. */
+  left: calc(var(--flight-left) + (var(--flight-right) - var(--flight-left)) * var(--drop-at) - var(--santa-width) * .276 - var(--gift-size) / 2);
+  top: calc(var(--flight-top) + var(--flight-rise) * var(--drop-at) + var(--santa-width) * .227 - var(--gift-size) / 2);
+  width: var(--gift-size);
   aspect-ratio: 1;
   background: url("./pixel-gift-sprites.png") var(--gift-x) top / 400% 400% no-repeat;
   image-rendering: pixelated;
@@ -549,7 +569,7 @@ body:has(.grid .row > i:hover) .cloud-bank {
 
 @keyframes gift-drop {
   0% { opacity: 0; transform: translateY(0); }
-  8%, 78% { opacity: 1; }
+  2%, 78% { opacity: 1; }
   100% { opacity: 0; transform: translateY(90px); }
 }
 
@@ -567,7 +587,7 @@ body:has(.grid .row > i:hover) .cloud-bank {
     --finale-start: calc(var(--flight-start) + var(--flight-time) + 650ms);
     --town-reveal: calc(var(--finale-start) + 1250ms);
     --town-reveal-length: 1500ms;
-    --outro-start: calc(var(--town-reveal) + var(--town-reveal-length) + 4s);
+    --outro-start: calc(var(--town-reveal) + var(--town-reveal-length) + 8s);
     position: fixed;
     z-index: 6;
     inset: 0;
@@ -583,9 +603,9 @@ body:has(.grid .row > i:hover) .cloud-bank {
 
   .finale-art {
     position: relative;
-    /* The rendered base is 90.72% of the PNG width. Align its front tip with the original tile. */
+    /* The rendered base is 90.72% of the image width. Align its front tip with the original tile. */
     width: calc(var(--terrain-width) / .90723);
-    transform: translateY(calc(var(--map-center-y) - 50dvh - var(--terrain-width) * .03786));
+    transform: translateY(calc(var(--map-center-y) - 50dvh - var(--terrain-width) * .102));
     height: auto;
     opacity: 0;
     animation: finale-fade var(--town-reveal-length) ease-out var(--town-reveal) forwards;
@@ -604,78 +624,16 @@ body:has(.grid .row > i:hover) .cloud-bank {
 
 @media (prefers-reduced-motion: reduce) {
   .town-finale,
-  .finale-art { animation-duration: 1ms; }
+  .finale-art {
+    animation-duration: 1ms;
+    transform: translateY(calc(var(--map-center-y) - 50dvh - var(--terrain-width) * .03786));
+  }
 }
 
 .finale-art img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-/* Align these glows with the rendered bulbs so they resize with the PNG. */
-.finale-bulb {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: clamp(3px, .65vw, 9px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  color: #ffde80;
-  background: currentColor;
-  box-shadow: 0 0 8px 2px currentColor;
-  opacity: .6;
-  animation: holiday-twinkle var(--period) ease-in-out var(--stagger) infinite;
-}
-
-@keyframes holiday-twinkle {
-  0%, 100% { color: #ffd978; opacity: .8; }
-  25% { color: #ff6479; opacity: .55; }
-  48% { color: #8df5c8; opacity: .85; }
-  62% { color: #8dc7ff; opacity: .35; }
-  83% { color: #c5a2ff; opacity: .72; }
-}
-
-.finale-snow {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.finale-snow--flurry {
-  right: auto;
-  width: 57%;
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 80%, transparent);
-}
-
-.finale-snow--light {
-  left: auto;
-  width: 48%;
-  opacity: .65;
-  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 92%, transparent);
-}
-
-.finale-flake {
-  position: absolute;
-  left: var(--x);
-  top: 0;
-  width: var(--size);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #edf6ff;
-  opacity: 0;
-  animation: finale-snowfall var(--period) linear var(--stagger) infinite;
-}
-
-@keyframes finale-snowfall {
-  0% { transform: translate(0, -2dvh); opacity: 0; }
-  14%, 68% { opacity: .6; }
-  100% { transform: translate(14px, 92dvh); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .finale-bulb, .finale-flake { animation: none; }
 }
 
 .town-greeting {
