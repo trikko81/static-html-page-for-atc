@@ -333,7 +333,7 @@ body:has(.grid .row > i:hover) .cloud-bank {
     position: absolute;
     width: calc(clamp(34px, var(--terrain-width) / 5.8, 164px) * var(--model-width));
     aspect-ratio: var(--model-ratio);
-    transform: translate(var(--origin-x), var(--origin-y)) scale(clamp(0, calc((var(--growth) - .42) / .58), 1));
+    transform: translate(var(--origin-x), var(--origin-y)) scale(calc(clamp(0, calc((var(--growth) - .42) / .58), 1) * var(--tree-size, 1))) rotate(var(--tree-tilt, 0deg));
     transform-origin: calc(-1 * var(--origin-x)) calc(-1 * var(--origin-y));
   }
 
@@ -388,51 +388,43 @@ body:has(.grid .row > i:hover) .cloud-bank {
   .planting-seed { display: none; }
 }
 
-.tree-mesh[data-model="Woodland_Plain"] { --model-width: 0.9365; --model-ratio: 0.9319; --origin-x: -50.00%; --origin-y: -95.65%; }
-.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(1) { --face: #3e2a1d; --outline: 52.93% 100.00%, 60.32% 94.41%, 59.70% 60.86%, 52.75% 66.12%; }
-.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(2) { --face: #4c3325; --outline: 39.68% 96.88%, 52.93% 100.00%, 52.75% 66.12%, 40.30% 63.18%; }
-.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(3) { --face: #523829; --outline: 40.30% 63.18%, 52.75% 66.12%, 59.70% 60.86%, 47.25% 57.93%; }
-.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(4) { --face: #164031; --outline: 13.00% 52.33%, 61.66% 63.78%, 87.00% 44.63%, 38.34% 33.18%; }
-.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(5) { --face: #0e3024; --outline: 65.76% 96.71%, 100.00% 70.83%, 87.00% 44.63%, 61.66% 63.78%; }
-.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(6) { --face: #1b5039; --outline: 22.51% 31.31%, 58.55% 39.80%, 77.49% 25.49%, 41.45% 17.00%; }
-.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(7) { --face: #133d2a; --outline: 61.88% 69.91%, 88.18% 50.04%, 77.49% 25.49%, 58.55% 39.80%; }
-.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(8) { --face: #153e30; --outline: 0.00% 81.23%, 65.76% 96.71%, 61.66% 63.78%, 13.00% 52.33%; }
-.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(9) { --face: #1a4d37; --outline: 11.82% 58.13%, 61.88% 69.91%, 58.55% 39.80%, 22.51% 31.31%; }
-.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(10) { --face: #1a4831; --outline: 58.00% 43.58%, 76.35% 29.71%, 66.60% 5.10%, 55.04% 13.83%; }
-.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(11) { --face: #255f42; --outline: 33.40% 8.74%, 55.04% 13.83%, 66.60% 5.10%, 44.96% 0.00%; }
-.tree-mesh[data-model="Woodland_Plain"] > span:nth-child(12) { --face: #235b3f; --outline: 23.65% 35.49%, 58.00% 43.58%, 55.04% 13.83%, 33.40% 8.74%; }
-.tree-mesh[data-model="Alpine_Plain"] { --model-width: 0.7718; --model-ratio: 0.6665; --origin-x: -50.00%; --origin-y: -96.92%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(1) { --face: #3e2a1d; --outline: 52.89% 100.00%, 60.21% 96.05%, 59.59% 66.92%, 52.72% 70.63%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(2) { --face: #4b3325; --outline: 39.79% 97.79%, 52.89% 100.00%, 52.72% 70.63%, 40.41% 68.56%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(3) { --face: #523829; --outline: 40.41% 68.56%, 52.72% 70.63%, 59.59% 66.92%, 47.28% 64.84%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(4) { --face: #164031; --outline: 11.50% 57.54%, 62.40% 66.11%, 88.50% 52.00%, 37.60% 43.43%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(5) { --face: #0e3024; --outline: 66.10% 93.01%, 100.00% 74.68%, 88.50% 52.00%, 62.40% 66.11%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(6) { --face: #1b5039; --outline: 20.66% 39.12%, 59.24% 45.62%, 79.34% 34.75%, 40.76% 28.25%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(7) { --face: #143d2f; --outline: 0.00% 81.87%, 66.10% 93.01%, 62.40% 66.11%, 11.50% 57.54%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(8) { --face: #133d2a; --outline: 62.84% 72.10%, 90.76% 57.00%, 79.34% 34.75%, 59.24% 45.62%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(9) { --face: #1a4d37; --outline: 9.24% 63.07%, 62.84% 72.10%, 59.24% 45.62%, 20.66% 39.12%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(10) { --face: #255f42; --outline: 29.00% 21.91%, 56.54% 26.54%, 71.00% 18.73%, 43.46% 14.09%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(11) { --face: #1a4831; --outline: 59.61% 50.96%, 80.88% 39.46%, 71.00% 18.73%, 56.54% 26.54%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(12) { --face: #235b3f; --outline: 19.12% 44.14%, 59.61% 50.96%, 56.54% 26.54%, 29.00% 21.91%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(13) { --face: #1a4831; --outline: 56.35% 32.07%, 71.64% 23.81%, 62.33% 2.69%, 53.62% 7.40%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(14) { --face: #255f42; --outline: 37.67% 4.71%, 53.62% 7.40%, 62.33% 2.69%, 46.38% 0.00%; }
-.tree-mesh[data-model="Alpine_Plain"] > span:nth-child(15) { --face: #235a3f; --outline: 28.36% 27.36%, 56.35% 32.07%, 53.62% 7.40%, 37.67% 4.71%; }
-.tree-mesh[data-model="Storybook_Plain"] { --model-width: 1.0331; --model-ratio: 0.9998; --origin-x: -50.00%; --origin-y: -95.45%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(1) { --face: #3e2a1d; --outline: 52.85% 100.00%, 60.05% 94.16%, 59.45% 61.54%, 52.68% 67.02%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(2) { --face: #4c3325; --outline: 39.95% 96.74%, 52.85% 100.00%, 52.68% 67.02%, 40.55% 63.96%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(3) { --face: #523829; --outline: 40.55% 63.96%, 52.68% 67.02%, 59.45% 61.54%, 47.32% 58.47%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(4) { --face: #164031; --outline: 11.00% 59.88%, 63.05% 73.03%, 89.00% 51.99%, 36.95% 38.84%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(5) { --face: #1b5039; --outline: 18.34% 41.76%, 59.97% 52.28%, 81.66% 34.69%, 40.03% 24.17%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(6) { --face: #0e3024; --outline: 66.73% 99.20%, 100.00% 72.22%, 89.00% 51.99%, 63.05% 73.03%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(7) { --face: #133d2a; --outline: 62.79% 78.50%, 90.60% 55.95%, 81.66% 34.69%, 59.97% 52.28%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(8) { --face: #255f42; --outline: 26.70% 24.49%, 57.32% 32.22%, 73.30% 19.26%, 42.68% 11.52%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(9) { --face: #153e30; --outline: 0.00% 82.34%, 66.73% 99.20%, 63.05% 73.03%, 11.00% 59.88%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(10) { --face: #1a4831; --outline: 59.89% 58.11%, 81.49% 40.59%, 73.30% 19.26%, 57.32% 32.22%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(11) { --face: #1a4e37; --outline: 9.40% 65.01%, 62.79% 78.50%, 59.97% 52.28%, 18.34% 41.76%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(12) { --face: #255f42; --outline: 36.56% 7.49%, 54.20% 11.95%, 63.44% 4.46%, 45.80% 0.00%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(13) { --face: #1a4831; --outline: 56.88% 37.57%, 72.03% 25.29%, 63.44% 4.46%, 54.20% 11.95%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(14) { --face: #235b3f; --outline: 18.51% 47.66%, 59.89% 58.11%, 57.32% 32.22%, 26.70% 24.49%; }
-.tree-mesh[data-model="Storybook_Plain"] > span:nth-child(15) { --face: #235c40; --outline: 27.97% 30.26%, 56.88% 37.57%, 54.20% 11.95%, 36.56% 7.49%; }
+.tree-mesh[data-model="Snowy_Pine_Voxel"],
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] { --model-width: .92; --model-ratio: 0.7480; --origin-x: -43.96%; --origin-y: -95.49%; }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span { clip-path: var(--outline); }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(1) { --face: #153e2e; --outline: shape(evenodd from 55.135% 24.100%, line to 63.784% 18.853%, line to 63.784% 7.016%, line to 55.135% 12.263%, close, move to 59.459% 39.231%, line to 68.108% 33.984%, line to 68.108% 28.066%, line to 63.784% 30.689%, line to 63.784% 24.771%, line to 55.135% 30.018%, line to 55.135% 35.936%, line to 59.459% 33.313%, close, move to 72.432% 34.801%, line to 72.432% 31.360%, line to 68.108% 33.984%, close, move to 62.883% 55.156%, line to 62.883% 61.074%, line to 71.531% 55.827%, line to 71.531% 49.909%, close, move to 50.811% 56.315%, line to 50.811% 62.233%, line to 55.135% 59.610%, line to 55.135% 53.691%, close, move to 66.306% 76.998%, line to 66.306% 82.916%, line to 70.630% 80.293%, line to 70.630% 74.375%, close, move to 54.234% 78.158%, line to 54.234% 84.076%, line to 58.558% 81.452%, line to 58.558% 75.534%, close, move to 57.658% 88.164%, line to 57.658% 94.082%, line to 57.658% 100.000%, line to 61.982% 97.376%, line to 61.982% 85.540%, close, move to 69.730% 92.922%, line to 69.730% 98.841%, line to 82.703% 90.970%, line to 82.703% 79.134%, line to 74.054% 84.381%, line to 74.054% 90.299%, close, move to 75.856% 47.285%, line to 75.856% 35.448%, line to 71.531% 38.072%, line to 71.531% 49.909%, close, move to 70.630% 62.538%, line to 70.630% 68.456%, line to 74.955% 65.833%, line to 74.955% 71.751%, line to 79.279% 69.128%, line to 79.279% 75.046%, line to 87.928% 69.799%, line to 87.928% 63.881%, line to 83.603% 66.504%, line to 83.603% 60.586%, line to 79.279% 63.209%, line to 79.279% 57.291%, close, move to 91.351% 73.887%, line to 91.351% 85.723%, line to 100.000% 80.476%, line to 100.000% 68.639%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(2) { --face: #1c4d3a; --outline: shape(evenodd from 39.640% 9.335%, line to 39.640% 33.008%, line to 31.892% 31.544%, line to 31.892% 37.462%, line to 47.388% 40.390%, line to 47.388% 34.472%, line to 55.135% 35.936%, line to 55.135% 30.018%, line to 47.388% 28.554%, line to 47.388% 22.636%, line to 55.135% 24.100%, line to 55.135% 12.263%, close, move to 27.567% 46.004%, line to 27.567% 42.563%, line to 24.144% 41.916%, line to 24.144% 53.752%, line to 27.567% 54.399%, line to 27.567% 51.922%, line to 35.315% 53.386%, line to 35.315% 47.468%, close, move to 35.315% 53.386%, line to 35.315% 59.305%, line to 50.811% 62.233%, line to 50.811% 56.315%, close, move to 15.495% 67.395%, line to 15.495% 59.000%, line to 19.820% 56.376%, line to 12.072% 54.912%, line to 12.072% 66.748%, close, move to 38.739% 63.392%, line to 38.739% 69.310%, line to 46.487% 70.775%, line to 46.487% 64.857%, close, move to 38.739% 69.310%, line to 23.243% 66.382%, line to 23.243% 72.300%, line to 15.495% 70.836%, line to 15.495% 76.754%, line to 30.991% 79.683%, line to 30.991% 73.764%, line to 38.739% 75.229%, close, move to 3.423% 89.750%, line to 18.919% 92.679%, line to 18.919% 80.842%, line to 11.171% 79.378%, line to 11.171% 85.296%, line to 3.423% 83.832%, close, move to 34.415% 95.607%, line to 57.658% 100.000%, line to 57.658% 88.164%, line to 42.162% 85.235%, line to 42.162% 91.153%, line to 34.415% 89.689%, close, move to 55.135% 53.691%, line to 55.135% 59.610%, line to 62.883% 61.074%, line to 62.883% 55.156%, close, move to 58.558% 75.534%, line to 58.558% 81.452%, line to 66.306% 82.916%, line to 66.306% 76.998%, close, move to 46.487% 76.693%, line to 46.487% 82.611%, line to 54.234% 84.076%, line to 54.234% 78.158%, close, move to 61.982% 97.376%, line to 69.730% 98.841%, line to 69.730% 92.922%, line to 61.982% 91.458%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(3) { --face: #1f5540; --outline: shape(evenodd from 52.613% 1.464%, line to 44.865% -0.000%, line to 40.540% 2.624%, line to 48.288% 4.088%, close, move to 55.135% 12.263%, line to 63.784% 7.016%, line to 56.036% 5.552%, line to 51.712% 8.176%, line to 43.964% 6.711%, line to 39.640% 9.335%, close, move to 16.396% 52.288%, line to 12.072% 54.912%, line to 19.820% 56.376%, line to 24.144% 53.752%, close, move to 55.135% 59.610%, line to 50.811% 62.233%, line to 58.558% 63.697%, line to 62.883% 61.074%, close, move to 50.811% 62.233%, line to 43.063% 60.769%, line to 38.739% 63.392%, line to 46.487% 64.857%, close, move to 12.072% 69.225%, line to 12.072% 66.748%, line to 12.072% 66.501%, line to 8.649% 68.578%, close, move to 7.748% 75.290%, line to 15.495% 76.754%, line to 15.495% 73.313%, line to 12.072% 72.666%, close, move to 23.243% 78.218%, line to 15.495% 76.754%, line to 11.171% 79.378%, line to 18.919% 80.842%, close, move to 57.658% 88.164%, line to 66.306% 82.916%, line to 58.558% 81.452%, line to 54.234% 84.076%, line to 46.487% 82.611%, line to 42.162% 85.235%, close, move to 68.108% 30.543%, line to 68.108% 33.984%, line to 72.432% 31.360%, close, move to 75.856% 35.448%, line to 68.108% 33.984%, line to 63.784% 36.608%, line to 71.531% 38.072%, close, move to 70.630% 62.538%, line to 79.279% 57.291%, line to 71.531% 55.827%, line to 62.883% 61.074%, close, move to 91.351% 73.887%, line to 95.676% 71.263%, line to 100.000% 68.639%, line to 87.928% 66.358%, line to 87.928% 69.799%, line to 83.603% 72.422%, close, move to 74.054% 84.381%, line to 78.378% 81.757%, line to 82.703% 79.134%, line to 74.955% 77.669%, line to 66.306% 82.916%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(4) { --face: #22553f; --outline: shape(evenodd from 63.784% 24.771%, line to 68.108% 22.148%, line to 68.108% 4.393%, line to 63.784% 7.016%, close, move to 59.459% 33.313%, line to 55.135% 35.936%, line to 55.135% 41.855%, line to 59.459% 39.231%, close, move to 55.135% 53.691%, line to 55.135% 47.773%, line to 55.135% 41.855%, line to 50.811% 44.478%, line to 50.811% 56.315%, close, move to 62.883% 49.238%, line to 62.883% 55.156%, line to 71.531% 49.909%, line to 71.531% 38.072%, line to 67.207% 40.695%, line to 67.207% 46.614%, close, move to 58.558% 75.534%, line to 58.558% 63.697%, line to 54.234% 66.321%, line to 54.234% 78.158%, close, move to 75.856% 47.285%, line to 71.531% 49.909%, line to 71.531% 55.827%, line to 75.856% 53.203%, close, move to 87.928% 57.962%, line to 83.603% 60.586%, line to 83.603% 66.504%, line to 87.928% 63.881%, close, move to 92.252% 67.175%, line to 96.576% 67.992%, line to 96.576% 64.552%, close, move to 70.630% 68.456%, line to 66.306% 71.080%, line to 66.306% 76.998%, line to 70.630% 74.375%, close, move to 70.630% 80.293%, line to 79.279% 75.046%, line to 79.279% 69.128%, line to 70.630% 74.375%, close, move to 87.027% 82.428%, line to 87.027% 88.347%, line to 91.351% 85.723%, line to 91.351% 79.805%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(5) { --face: #2b684e; --outline: shape(evenodd from 31.892% 25.625%, line to 39.640% 27.090%, line to 39.640% 9.335%, line to 31.892% 7.871%, close, move to 27.567% 51.922%, line to 27.567% 57.840%, line to 35.315% 59.305%, line to 35.315% 53.386%, close, move to 15.495% 59.000%, line to 15.495% 67.395%, line to 12.072% 66.748%, line to 12.072% 72.666%, line to 15.495% 73.313%, line to 15.495% 70.836%, line to 23.243% 72.300%, line to 23.243% 60.464%, close, move to 30.991% 73.764%, line to 30.991% 79.683%, line to 46.487% 82.611%, line to 46.487% 76.693%, close, move to -0.000% 79.744%, line to -0.000% 85.662%, line to 3.423% 86.309%, line to 3.423% 80.391%, close, move to 18.919% 80.842%, line to 18.919% 92.679%, line to 26.667% 94.143%, line to 26.667% 82.306%, close, move to 55.135% 35.936%, line to 47.388% 34.472%, line to 47.388% 40.390%, line to 55.135% 41.855%, close, move to 35.315% 53.386%, line to 50.811% 56.315%, line to 50.811% 44.478%, line to 35.315% 41.550%, close, move to 62.883% 49.238%, line to 55.135% 47.773%, line to 55.135% 53.691%, line to 62.883% 55.156%, close, move to 46.487% 64.857%, line to 46.487% 76.693%, line to 54.234% 78.158%, line to 54.234% 66.321%, close, move to 66.306% 71.080%, line to 58.558% 69.615%, line to 58.558% 75.534%, line to 66.306% 76.998%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(6) { --face: #307256; --outline: shape(evenodd from 39.640% 9.335%, line to 43.964% 6.711%, line to 51.712% 8.176%, line to 56.036% 5.552%, line to 63.784% 7.016%, line to 68.108% 4.393%, line to 52.613% 1.464%, line to 48.288% 4.088%, line to 40.540% 2.624%, line to 31.892% 7.871%, close, move to 28.468% 33.374%, line to 31.892% 34.021%, line to 31.892% 31.297%, close, move to 50.811% 44.478%, line to 55.135% 41.855%, line to 39.640% 38.926%, line to 35.315% 41.550%, close, move to 24.144% 53.752%, line to 15.495% 59.000%, line to 23.243% 60.464%, line to 27.567% 57.840%, line to 27.567% 54.399%, close, move to 8.649% 68.578%, line to 4.325% 71.202%, line to 12.072% 72.666%, line to 12.072% 69.225%, close, move to 30.991% 79.683%, line to 23.243% 78.218%, line to 18.919% 80.842%, line to 26.667% 82.306%, close, move to 71.531% 38.072%, line to 63.784% 36.608%, line to 59.459% 39.231%, line to 67.207% 40.695%, close, move to 75.856% 49.763%, line to 75.856% 53.203%, line to 80.180% 50.580%, close, move to 87.928% 66.358%, line to 92.252% 67.175%, line to 96.576% 64.552%, line to 87.928% 62.917%, close, move to 50.811% 62.233%, line to 46.487% 64.857%, line to 54.234% 66.321%, line to 58.558% 63.697%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(7) { --face: #4c362d; --outline: shape(evenodd from 47.388% 99.573%, line to 49.290% 98.419%, line to 47.388% 98.059%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(8) { --face: #5e4339; --outline: shape(evenodd from 47.388% 98.059%, line to 31.892% 95.130%, line to 31.892% 96.644%, line to 47.388% 99.573%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(9) { --face: #8293a6; --outline: shape(evenodd from 63.784% 24.771%, line to 63.784% 30.689%, line to 68.108% 28.066%, line to 68.108% 22.148%, close, move to 70.630% 74.375%, line to 74.955% 71.751%, line to 74.955% 65.833%, line to 70.630% 68.456%, close, move to 82.703% 90.970%, line to 87.027% 88.347%, line to 87.027% 82.428%, line to 82.703% 85.052%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(10) { --face: #9ba6b1; --outline: shape(evenodd from 55.135% 30.018%, line to 63.784% 24.771%, line to 63.784% 18.853%, line to 55.135% 24.100%, close, move to 67.207% 46.614%, line to 67.207% 40.695%, line to 62.883% 43.319%, line to 62.883% 49.238%, close, move to 80.180% 50.580%, line to 84.504% 51.397%, line to 84.504% 47.956%, close, move to 87.928% 52.044%, line to 79.279% 57.291%, line to 79.279% 63.209%, line to 87.928% 57.962%, close, move to 70.630% 68.456%, line to 70.630% 62.538%, line to 66.306% 65.162%, line to 66.306% 71.080%, close, move to 82.703% 85.052%, line to 91.351% 79.805%, line to 91.351% 73.887%, line to 82.703% 79.134%, close, move to 74.054% 84.381%, line to 69.730% 87.004%, line to 69.730% 92.922%, line to 74.054% 90.299%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(11) { --face: #9fb3ca; --outline: shape(evenodd from 31.892% 25.625%, line to 31.892% 31.544%, line to 39.640% 33.008%, line to 39.640% 27.090%, close, move to 38.739% 75.229%, line to 46.487% 76.693%, line to 46.487% 70.775%, line to 38.739% 69.310%, close, move to 26.667% 94.143%, line to 34.415% 95.607%, line to 34.415% 89.689%, line to 26.667% 88.225%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(12) { --face: #bccad7; --outline: shape(evenodd from 27.567% 46.004%, line to 35.315% 47.468%, line to 35.315% 41.550%, line to 27.567% 40.085%, line to 31.892% 37.462%, line to 24.144% 35.998%, line to 24.144% 41.916%, line to 27.567% 42.563%, close, move to 23.243% 60.464%, line to 23.243% 66.382%, line to 38.739% 69.310%, line to 38.739% 63.392%, close, move to 3.423% 83.832%, line to 11.171% 85.296%, line to 11.171% 79.378%, line to 3.423% 77.913%, line to 7.748% 75.290%, line to -0.000% 73.825%, line to -0.000% 79.744%, line to 3.423% 80.391%, close, move to 26.667% 82.306%, line to 26.667% 88.225%, line to 42.162% 91.153%, line to 42.162% 85.235%, close, move to 55.135% 30.018%, line to 55.135% 24.100%, line to 47.388% 22.636%, line to 47.388% 28.554%, close, move to 62.883% 43.319%, line to 55.135% 41.855%, line to 55.135% 47.773%, line to 62.883% 49.238%, close, move to 66.306% 71.080%, line to 66.306% 65.162%, line to 58.558% 63.697%, line to 58.558% 69.615%, close, move to 69.730% 87.004%, line to 61.982% 85.540%, line to 61.982% 91.458%, line to 69.730% 92.922%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(13) { --face: #cdddea; --outline: shape(evenodd from 28.468% 33.374%, line to 24.144% 35.998%, line to 31.892% 37.462%, line to 31.892% 34.021%, close, move to 39.640% 38.926%, line to 31.892% 37.462%, line to 27.567% 40.085%, line to 35.315% 41.550%, close, move to 16.396% 52.288%, line to 24.144% 53.752%, line to 24.144% 47.587%, line to 20.721% 49.664%, close, move to 38.739% 63.392%, line to 43.063% 60.769%, line to 27.567% 57.840%, line to 23.243% 60.464%, close, move to 12.072% 72.666%, line to 4.325% 71.202%, line to -0.000% 73.825%, line to 7.748% 75.290%, close, move to 7.748% 75.290%, line to 3.423% 77.913%, line to 11.171% 79.378%, line to 15.495% 76.754%, close, move to 30.991% 79.683%, line to 26.667% 82.306%, line to 42.162% 85.235%, line to 46.487% 82.611%, close, move to 67.207% 40.695%, line to 59.459% 39.231%, line to 55.135% 41.855%, line to 62.883% 43.319%, close, move to 75.856% 49.763%, line to 80.180% 50.580%, line to 84.504% 47.956%, line to 75.856% 46.321%, close, move to 80.180% 50.580%, line to 75.856% 53.203%, line to 71.531% 55.827%, line to 79.279% 57.291%, line to 87.928% 52.044%, close, move to 70.630% 62.538%, line to 62.883% 61.074%, line to 58.558% 63.697%, line to 66.306% 65.162%, close, move to 82.703% 79.134%, line to 87.027% 76.510%, line to 91.351% 73.887%, line to 83.603% 72.422%, line to 74.955% 77.669%, close, move to 66.306% 82.916%, line to 61.982% 85.540%, line to 69.730% 87.004%, line to 74.054% 84.381%, close); }
+
+
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span { clip-path: var(--outline); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(1) { --face: #153e2e; --outline: shape(evenodd from 55.135% 24.100%, line to 63.784% 18.853%, line to 63.784% 7.016%, line to 55.135% 12.263%, close, move to 59.459% 39.231%, line to 68.108% 33.984%, line to 68.108% 28.066%, line to 63.784% 30.689%, line to 63.784% 24.771%, line to 55.135% 30.018%, line to 55.135% 35.936%, line to 59.459% 33.313%, close, move to 60.263% 37.652%, line to 60.263% 33.923%, line to 62.988% 32.270%, line to 62.988% 35.999%, close, move to 72.432% 34.801%, line to 72.432% 31.360%, line to 68.108% 33.984%, close, move to 62.883% 55.156%, line to 62.883% 61.074%, line to 71.531% 55.827%, line to 71.531% 49.909%, close, move to 63.687% 59.494%, line to 63.687% 55.766%, line to 66.411% 54.113%, line to 66.411% 57.841%, close, move to 50.811% 56.315%, line to 50.811% 62.233%, line to 55.135% 59.610%, line to 55.135% 53.691%, close, move to 66.306% 76.998%, line to 66.306% 82.916%, line to 70.630% 80.293%, line to 70.630% 74.375%, close, move to 54.234% 78.158%, line to 54.234% 84.076%, line to 58.558% 81.452%, line to 58.558% 75.534%, close, move to 57.658% 88.164%, line to 57.658% 94.082%, line to 57.658% 100.000%, line to 61.982% 97.376%, line to 61.982% 85.540%, close, move to 69.730% 92.922%, line to 69.730% 98.841%, line to 82.703% 90.970%, line to 82.703% 79.134%, line to 74.054% 84.381%, line to 74.054% 90.299%, close, move to 75.856% 47.285%, line to 75.856% 35.448%, line to 71.531% 38.072%, line to 71.531% 49.909%, close, move to 70.630% 62.538%, line to 70.630% 68.456%, line to 74.955% 65.833%, line to 74.955% 71.751%, line to 79.279% 69.128%, line to 79.279% 75.046%, line to 87.928% 69.799%, line to 87.928% 63.881%, line to 83.603% 66.504%, line to 83.603% 60.586%, line to 79.279% 63.209%, line to 79.279% 57.291%, close, move to 91.351% 73.887%, line to 91.351% 85.723%, line to 100.000% 80.476%, line to 100.000% 68.639%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(2) { --face: #1c4d3a; --outline: shape(evenodd from 39.640% 9.335%, line to 39.640% 33.008%, line to 31.892% 31.544%, line to 31.892% 37.462%, line to 47.388% 40.390%, line to 47.388% 34.472%, line to 55.135% 35.936%, line to 55.135% 30.018%, line to 47.388% 28.554%, line to 47.388% 22.636%, line to 55.135% 24.100%, line to 55.135% 12.263%, close, move to 41.071% 26.267%, line to 41.071% 22.539%, line to 45.952% 23.461%, line to 45.952% 27.190%, close, move to 27.567% 46.004%, line to 27.567% 47.388%, line to 25.575% 47.011%, line to 25.575% 43.283%, line to 27.567% 43.660%, line to 27.567% 42.563%, line to 24.144% 41.916%, line to 24.144% 53.752%, line to 27.567% 54.399%, line to 27.567% 51.922%, line to 35.315% 53.386%, line to 35.315% 47.468%, close, move to 35.315% 53.386%, line to 35.315% 59.305%, line to 50.811% 62.233%, line to 50.811% 56.315%, close, move to 15.495% 67.395%, line to 15.495% 59.000%, line to 19.820% 56.376%, line to 12.072% 54.912%, line to 12.072% 66.748%, close, move to 38.739% 63.392%, line to 38.739% 69.310%, line to 46.487% 70.775%, line to 46.487% 64.857%, close, move to 38.739% 69.310%, line to 23.243% 66.382%, line to 23.243% 72.300%, line to 15.495% 70.836%, line to 15.495% 76.754%, line to 30.991% 79.683%, line to 30.991% 73.764%, line to 38.739% 75.229%, close, move to 3.423% 89.750%, line to 18.919% 92.679%, line to 18.919% 80.842%, line to 11.171% 79.378%, line to 11.171% 85.296%, line to 3.423% 83.832%, close, move to 34.415% 95.607%, line to 57.658% 100.000%, line to 57.658% 88.164%, line to 42.162% 85.235%, line to 42.162% 91.153%, line to 34.415% 89.689%, close, move to 55.135% 53.691%, line to 55.135% 59.610%, line to 62.883% 61.074%, line to 62.883% 55.156%, close, move to 58.558% 75.534%, line to 58.558% 81.452%, line to 66.306% 82.916%, line to 66.306% 76.998%, close, move to 46.487% 76.693%, line to 46.487% 82.611%, line to 54.234% 84.076%, line to 54.234% 78.158%, close, move to 61.982% 97.376%, line to 69.730% 98.841%, line to 69.730% 92.922%, line to 61.982% 91.458%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(3) { --face: #1f5540; --outline: shape(evenodd from 52.613% 1.464%, line to 44.865% -0.000%, line to 40.540% 2.624%, line to 48.288% 4.088%, close, move to 55.135% 12.263%, line to 63.784% 7.016%, line to 56.036% 5.552%, line to 51.712% 8.176%, line to 43.964% 6.711%, line to 39.640% 9.335%, close, move to 16.396% 52.288%, line to 12.072% 54.912%, line to 19.820% 56.376%, line to 24.144% 53.752%, close, move to 55.135% 59.610%, line to 50.811% 62.233%, line to 58.558% 63.697%, line to 62.883% 61.074%, close, move to 50.811% 62.233%, line to 43.063% 60.769%, line to 38.739% 63.392%, line to 46.487% 64.857%, close, move to 12.072% 69.225%, line to 12.072% 66.748%, line to 12.072% 66.501%, line to 8.649% 68.578%, close, move to 7.748% 75.290%, line to 15.495% 76.754%, line to 15.495% 73.313%, line to 12.072% 72.666%, close, move to 23.243% 78.218%, line to 15.495% 76.754%, line to 11.171% 79.378%, line to 18.919% 80.842%, close, move to 57.658% 88.164%, line to 66.306% 82.916%, line to 58.558% 81.452%, line to 54.234% 84.076%, line to 46.487% 82.611%, line to 42.162% 85.235%, close, move to 68.108% 30.543%, line to 68.108% 33.984%, line to 72.432% 31.360%, close, move to 75.856% 35.448%, line to 68.108% 33.984%, line to 63.784% 36.608%, line to 71.531% 38.072%, close, move to 70.630% 62.538%, line to 79.279% 57.291%, line to 71.531% 55.827%, line to 62.883% 61.074%, close, move to 91.351% 73.887%, line to 95.676% 71.263%, line to 100.000% 68.639%, line to 87.928% 66.358%, line to 87.928% 69.799%, line to 83.603% 72.422%, close, move to 74.054% 84.381%, line to 78.378% 81.757%, line to 82.703% 79.134%, line to 74.955% 77.669%, line to 66.306% 82.916%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(4) { --face: #22553f; --outline: shape(evenodd from 63.784% 24.771%, line to 68.108% 22.148%, line to 68.108% 4.393%, line to 63.784% 7.016%, close, move to 59.459% 33.313%, line to 55.135% 35.936%, line to 55.135% 41.855%, line to 59.459% 39.231%, close, move to 55.135% 53.691%, line to 55.135% 47.773%, line to 55.135% 41.855%, line to 50.811% 44.478%, line to 50.811% 56.315%, close, move to 62.883% 49.238%, line to 62.883% 55.156%, line to 71.531% 49.909%, line to 71.531% 38.072%, line to 67.207% 40.695%, line to 67.207% 46.614%, close, move to 58.558% 75.534%, line to 58.558% 63.697%, line to 54.234% 66.321%, line to 54.234% 78.158%, close, move to 75.856% 47.285%, line to 71.531% 49.909%, line to 71.531% 55.827%, line to 75.856% 53.203%, close, move to 87.928% 57.962%, line to 83.603% 60.586%, line to 83.603% 66.504%, line to 87.928% 63.881%, close, move to 92.252% 67.175%, line to 96.576% 67.992%, line to 96.576% 64.552%, close, move to 70.630% 68.456%, line to 66.306% 71.080%, line to 66.306% 76.998%, line to 70.630% 74.375%, close, move to 70.630% 80.293%, line to 79.279% 75.046%, line to 79.279% 69.128%, line to 70.630% 74.375%, close, move to 71.434% 78.713%, line to 71.434% 74.985%, line to 74.159% 73.332%, line to 74.159% 77.060%, close, move to 87.027% 82.428%, line to 87.027% 88.347%, line to 91.351% 85.723%, line to 91.351% 79.805%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(5) { --face: #2b684e; --outline: shape(evenodd from 31.892% 25.625%, line to 39.640% 27.090%, line to 39.640% 9.335%, line to 31.892% 7.871%, close, move to 27.567% 51.922%, line to 27.567% 57.840%, line to 35.315% 59.305%, line to 35.315% 53.386%, close, move to 15.495% 59.000%, line to 15.495% 67.395%, line to 12.072% 66.748%, line to 12.072% 72.666%, line to 15.495% 73.313%, line to 15.495% 70.836%, line to 23.243% 72.300%, line to 23.243% 60.464%, close, move to 16.927% 60.366%, line to 21.808% 61.289%, line to 21.808% 65.018%, line to 16.927% 64.095%, close, move to 30.991% 73.764%, line to 30.991% 79.683%, line to 46.487% 82.611%, line to 46.487% 76.693%, close, move to 37.303% 79.783%, line to 32.422% 78.860%, line to 32.422% 75.132%, line to 37.303% 76.054%, close, move to -0.000% 79.744%, line to -0.000% 85.662%, line to 3.423% 86.309%, line to 3.423% 80.391%, close, move to 18.919% 80.842%, line to 18.919% 92.679%, line to 26.667% 94.143%, line to 26.667% 82.306%, close, move to 55.135% 35.936%, line to 47.388% 34.472%, line to 47.388% 40.390%, line to 55.135% 41.855%, close, move to 35.315% 53.386%, line to 50.811% 56.315%, line to 50.811% 44.478%, line to 35.315% 41.550%, close, move to 62.883% 49.238%, line to 55.135% 47.773%, line to 55.135% 53.691%, line to 62.883% 55.156%, close, move to 46.487% 64.857%, line to 46.487% 76.693%, line to 54.234% 78.158%, line to 54.234% 66.321%, close, move to 47.918% 66.224%, line to 52.799% 67.146%, line to 52.799% 70.875%, line to 47.918% 69.952%, close, move to 66.306% 71.080%, line to 58.558% 69.615%, line to 58.558% 75.534%, line to 66.306% 76.998%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(6) { --face: #307256; --outline: shape(evenodd from 39.640% 9.335%, line to 43.964% 6.711%, line to 51.712% 8.176%, line to 56.036% 5.552%, line to 63.784% 7.016%, line to 68.108% 4.393%, line to 52.613% 1.464%, line to 48.288% 4.088%, line to 40.540% 2.624%, line to 31.892% 7.871%, close, move to 28.468% 33.374%, line to 31.892% 34.021%, line to 31.892% 31.297%, close, move to 50.811% 44.478%, line to 55.135% 41.855%, line to 39.640% 38.926%, line to 35.315% 41.550%, close, move to 24.144% 53.752%, line to 15.495% 59.000%, line to 23.243% 60.464%, line to 27.567% 57.840%, line to 27.567% 54.399%, close, move to 8.649% 68.578%, line to 4.325% 71.202%, line to 12.072% 72.666%, line to 12.072% 69.225%, close, move to 30.991% 79.683%, line to 23.243% 78.218%, line to 18.919% 80.842%, line to 26.667% 82.306%, close, move to 71.531% 38.072%, line to 63.784% 36.608%, line to 59.459% 39.231%, line to 67.207% 40.695%, close, move to 75.856% 49.763%, line to 75.856% 53.203%, line to 80.180% 50.580%, close, move to 87.928% 66.358%, line to 92.252% 67.175%, line to 96.576% 64.552%, line to 87.928% 62.917%, close, move to 50.811% 62.233%, line to 46.487% 64.857%, line to 54.234% 66.321%, line to 58.558% 63.697%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(7) { --face: #4c362d; --outline: shape(evenodd from 47.388% 99.573%, line to 49.290% 98.419%, line to 47.388% 98.059%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(8) { --face: #5e4339; --outline: shape(evenodd from 47.388% 98.059%, line to 31.892% 95.130%, line to 31.892% 96.644%, line to 47.388% 99.573%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(9) { --face: #69daff; --outline: shape(evenodd from 25.575% 47.011%, line to 27.567% 47.388%, line to 27.567% 43.660%, line to 25.575% 43.283%, close, move to 47.918% 66.224%, line to 47.918% 69.952%, line to 52.799% 70.875%, line to 52.799% 67.146%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(10) { --face: #8293a6; --outline: shape(evenodd from 63.784% 24.771%, line to 63.784% 30.689%, line to 68.108% 28.066%, line to 68.108% 22.148%, close, move to 70.630% 74.375%, line to 74.955% 71.751%, line to 74.955% 65.833%, line to 70.630% 68.456%, close, move to 82.703% 90.970%, line to 87.027% 88.347%, line to 87.027% 82.428%, line to 82.703% 85.052%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(11) { --face: #9ba6b1; --outline: shape(evenodd from 55.135% 30.018%, line to 63.784% 24.771%, line to 63.784% 18.853%, line to 55.135% 24.100%, close, move to 67.207% 46.614%, line to 67.207% 40.695%, line to 62.883% 43.319%, line to 62.883% 49.238%, close, move to 80.180% 50.580%, line to 84.504% 51.397%, line to 84.504% 47.956%, close, move to 87.928% 52.044%, line to 79.279% 57.291%, line to 79.279% 63.209%, line to 87.928% 57.962%, close, move to 70.630% 68.456%, line to 70.630% 62.538%, line to 66.306% 65.162%, line to 66.306% 71.080%, close, move to 82.703% 85.052%, line to 91.351% 79.805%, line to 91.351% 73.887%, line to 82.703% 79.134%, close, move to 74.054% 84.381%, line to 69.730% 87.004%, line to 69.730% 92.922%, line to 74.054% 90.299%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(12) { --face: #9fb3ca; --outline: shape(evenodd from 31.892% 25.625%, line to 31.892% 31.544%, line to 39.640% 33.008%, line to 39.640% 27.090%, close, move to 38.739% 75.229%, line to 46.487% 76.693%, line to 46.487% 70.775%, line to 38.739% 69.310%, close, move to 26.667% 94.143%, line to 34.415% 95.607%, line to 34.415% 89.689%, line to 26.667% 88.225%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(13) { --face: #bccad7; --outline: shape(evenodd from 27.567% 46.004%, line to 35.315% 47.468%, line to 35.315% 41.550%, line to 27.567% 40.085%, line to 31.892% 37.462%, line to 24.144% 35.998%, line to 24.144% 41.916%, line to 27.567% 42.563%, close, move to 23.243% 60.464%, line to 23.243% 66.382%, line to 38.739% 69.310%, line to 38.739% 63.392%, close, move to 3.423% 83.832%, line to 11.171% 85.296%, line to 11.171% 79.378%, line to 3.423% 77.913%, line to 7.748% 75.290%, line to -0.000% 73.825%, line to -0.000% 79.744%, line to 3.423% 80.391%, close, move to 26.667% 82.306%, line to 26.667% 88.225%, line to 42.162% 91.153%, line to 42.162% 85.235%, close, move to 55.135% 30.018%, line to 55.135% 24.100%, line to 47.388% 22.636%, line to 47.388% 28.554%, close, move to 62.883% 43.319%, line to 55.135% 41.855%, line to 55.135% 47.773%, line to 62.883% 49.238%, close, move to 66.306% 71.080%, line to 66.306% 65.162%, line to 58.558% 63.697%, line to 58.558% 69.615%, close, move to 69.730% 87.004%, line to 61.982% 85.540%, line to 61.982% 91.458%, line to 69.730% 92.922%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(14) { --face: #cdddea; --outline: shape(evenodd from 28.468% 33.374%, line to 24.144% 35.998%, line to 31.892% 37.462%, line to 31.892% 34.021%, close, move to 39.640% 38.926%, line to 31.892% 37.462%, line to 27.567% 40.085%, line to 35.315% 41.550%, close, move to 16.396% 52.288%, line to 24.144% 53.752%, line to 24.144% 47.587%, line to 20.721% 49.664%, close, move to 38.739% 63.392%, line to 43.063% 60.769%, line to 27.567% 57.840%, line to 23.243% 60.464%, close, move to 12.072% 72.666%, line to 4.325% 71.202%, line to -0.000% 73.825%, line to 7.748% 75.290%, close, move to 7.748% 75.290%, line to 3.423% 77.913%, line to 11.171% 79.378%, line to 15.495% 76.754%, close, move to 30.991% 79.683%, line to 26.667% 82.306%, line to 42.162% 85.235%, line to 46.487% 82.611%, close, move to 67.207% 40.695%, line to 59.459% 39.231%, line to 55.135% 41.855%, line to 62.883% 43.319%, close, move to 75.856% 49.763%, line to 80.180% 50.580%, line to 84.504% 47.956%, line to 75.856% 46.321%, close, move to 80.180% 50.580%, line to 75.856% 53.203%, line to 71.531% 55.827%, line to 79.279% 57.291%, line to 87.928% 52.044%, close, move to 70.630% 62.538%, line to 62.883% 61.074%, line to 58.558% 63.697%, line to 66.306% 65.162%, close, move to 82.703% 79.134%, line to 87.027% 76.510%, line to 91.351% 73.887%, line to 83.603% 72.422%, line to 74.955% 77.669%, close, move to 66.306% 82.916%, line to 61.982% 85.540%, line to 69.730% 87.004%, line to 74.054% 84.381%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(15) { --face: #ff3c48; --outline: shape(evenodd from 41.071% 22.539%, line to 41.071% 26.267%, line to 45.952% 27.190%, line to 45.952% 23.461%, close, move to 63.687% 59.494%, line to 66.411% 57.841%, line to 66.411% 54.113%, line to 63.687% 55.766%, close, move to 71.434% 78.713%, line to 74.159% 77.060%, line to 74.159% 73.332%, line to 71.434% 74.985%, close); }
+.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(16) { --face: #ffc438; --outline: shape(evenodd from 60.263% 33.923%, line to 60.263% 37.652%, line to 62.988% 35.999%, line to 62.988% 32.270%, close, move to 16.927% 64.095%, line to 21.808% 65.018%, line to 21.808% 61.289%, line to 16.927% 60.366%, close, move to 32.422% 78.860%, line to 37.303% 79.783%, line to 37.303% 76.054%, line to 32.422% 75.132%, close); }
+
+.tree-mesh--festive { display: none; }
 
 @property --tree-lights {
   syntax: "<integer>";
@@ -440,8 +432,7 @@ body:has(.grid .row > i:hover) .cloud-bank {
   initial-value: 0;
 }
 
-.santa-flyover,
-.tree-mesh--decorated {
+.santa-flyover {
   display: none;
 }
 
@@ -469,13 +460,13 @@ body:has(.grid .row > i:hover) .cloud-bank {
   }
 
   .planting-spot {
-    --tree-x: calc(50vw + var(--terrain-width) * var(--forest-x));
-    --santa-passes: calc(var(--flight-start) +
-      (var(--tree-x) - var(--flight-left)) /
-      (var(--flight-right) - var(--flight-left)) * var(--flight-time));
+    /* Match the left-to-right trees to the ten gift drops. */
+    --gift-step: round(nearest, (var(--forest-x) + .416667) * 10.8, 1);
+    --gift-lights-at: calc(var(--flight-start) +
+      var(--flight-time) * (.240 + var(--gift-step) * .043) + 650ms);
     animation:
       plant-tree 720ms linear var(--plant-delay) forwards,
-      light-tree 80ms linear var(--santa-passes) forwards;
+      light-tree 80ms linear var(--gift-lights-at) forwards;
     animation-play-state: var(--start-planting);
   }
 
@@ -483,7 +474,7 @@ body:has(.grid .row > i:hover) .cloud-bank {
     display: if(style(--tree-lights: 1): none; else: block);
   }
 
-  .tree-mesh--decorated {
+  .tree-mesh--festive {
     display: if(style(--tree-lights: 1): block; else: none);
   }
 }
@@ -515,264 +506,6 @@ body:has(.grid .row > i:hover) .cloud-bank {
   10%, 90% { opacity: 1; }
 }
 
-.tree-mesh[data-model="Woodland_Decorated"] { --model-width: 0.9365; --model-ratio: 0.9084; --origin-x: -50.00%; --origin-y: -95.75%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(1) { --face: #961e21; --outline: 52.00% 57.61%, 53.98% 55.57%, 53.98% 51.25%, 52.00% 53.29%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(2) { --face: #c12a2e; --outline: 47.04% 52.48%, 52.00% 53.29%, 53.98% 51.25%, 49.02% 50.44%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(3) { --face: #b12529; --outline: 47.04% 56.80%, 52.00% 57.61%, 52.00% 53.29%, 47.04% 52.48%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(4) { --face: #f4b92a; --outline: 24.60% 50.51%, 28.89% 51.82%, 32.07% 50.05%, 27.79% 48.74%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(5) { --face: #bf901e; --outline: 28.89% 56.14%, 32.07% 54.38%, 32.07% 50.05%, 28.89% 51.82%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(6) { --face: #e4ad26; --outline: 24.60% 54.83%, 28.89% 56.14%, 28.89% 51.82%, 24.60% 50.51%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(7) { --face: #bf901e; --outline: 80.88% 60.63%, 82.86% 58.59%, 82.86% 54.27%, 80.88% 56.31%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(8) { --face: #f4b92a; --outline: 75.92% 55.50%, 80.88% 56.31%, 82.86% 54.27%, 77.90% 53.46%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(9) { --face: #dfa925; --outline: 75.92% 59.82%, 80.88% 60.63%, 80.88% 56.31%, 75.92% 55.50%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(10) { --face: #c12a2e; --outline: 48.27% 35.16%, 52.56% 36.47%, 55.74% 34.70%, 51.46% 33.39%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(11) { --face: #961e21; --outline: 52.56% 40.79%, 55.74% 39.03%, 55.74% 34.70%, 52.56% 36.47%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(12) { --face: #b5262a; --outline: 48.27% 39.48%, 52.56% 40.79%, 52.56% 36.47%, 48.27% 35.16%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(13) { --face: #bf901e; --outline: 33.88% 39.11%, 36.48% 37.19%, 36.48% 32.86%, 33.88% 34.78%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(14) { --face: #f4b92a; --outline: 29.22% 33.71%, 33.88% 34.78%, 36.48% 32.86%, 31.82% 31.79%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(15) { --face: #e2ab26; --outline: 29.22% 38.04%, 33.88% 39.11%, 33.88% 34.78%, 29.22% 33.71%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(16) { --face: #c12a2e; --outline: 7.83% 65.84%, 12.11% 67.15%, 15.30% 65.39%, 11.01% 64.08%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(17) { --face: #961e21; --outline: 12.11% 71.48%, 15.30% 69.71%, 15.30% 65.39%, 12.11% 67.15%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(18) { --face: #3e2a1d; --outline: 52.93% 100.00%, 60.32% 94.55%, 59.70% 61.85%, 52.75% 66.97%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(19) { --face: #b5262a; --outline: 7.83% 70.17%, 12.11% 71.48%, 12.11% 67.15%, 7.83% 65.84%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(20) { --face: #4c3325; --outline: 39.68% 96.96%, 52.93% 100.00%, 52.75% 66.97%, 40.30% 64.11%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(21) { --face: #f4b92a; --outline: 70.21% 36.75%, 74.49% 38.06%, 77.68% 36.30%, 73.39% 34.99%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(22) { --face: #bf901e; --outline: 74.49% 42.39%, 77.68% 40.63%, 77.68% 36.30%, 74.49% 38.06%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(23) { --face: #e4ad26; --outline: 70.21% 41.08%, 74.49% 42.39%, 74.49% 38.06%, 70.21% 36.75%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(24) { --face: #523829; --outline: 40.30% 64.11%, 52.75% 66.97%, 59.70% 61.85%, 47.25% 58.99%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(25) { --face: #bf901e; --outline: 89.13% 69.81%, 91.73% 67.90%, 91.73% 63.57%, 89.13% 65.49%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(26) { --face: #f4b92a; --outline: 84.46% 64.42%, 89.13% 65.49%, 91.73% 63.57%, 87.07% 62.50%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(27) { --face: #e2ab26; --outline: 84.46% 68.74%, 89.13% 69.81%, 89.13% 65.49%, 84.46% 64.42%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(28) { --face: #961e21; --outline: 20.92% 51.57%, 23.53% 49.66%, 23.53% 45.33%, 20.92% 47.25%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(29) { --face: #164031; --outline: 13.00% 53.52%, 61.66% 64.69%, 87.00% 46.03%, 38.34% 34.86%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(30) { --face: #c12a2e; --outline: 16.26% 46.18%, 20.92% 47.25%, 23.53% 45.33%, 18.86% 44.26%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(31) { --face: #b32629; --outline: 16.26% 50.50%, 20.92% 51.57%, 20.92% 47.25%, 16.26% 46.18%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(32) { --face: #961e21; --outline: 63.56% 25.27%, 65.61% 23.75%, 65.61% 20.34%, 63.56% 21.85%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(33) { --face: #c12a2e; --outline: 59.88% 21.01%, 63.56% 21.85%, 65.61% 20.34%, 61.93% 19.49%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(34) { --face: #b32629; --outline: 59.88% 24.42%, 63.56% 25.27%, 63.56% 21.85%, 59.88% 21.01%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(35) { --face: #bf901e; --outline: 79.69% 49.45%, 81.66% 47.41%, 81.66% 43.08%, 79.69% 45.12%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(36) { --face: #f4b92a; --outline: 74.73% 44.31%, 79.69% 45.12%, 81.66% 43.08%, 76.70% 42.27%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(37) { --face: #0e3024; --outline: 65.76% 96.79%, 100.00% 71.57%, 87.00% 46.03%, 61.66% 64.69%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(38) { --face: #dfa925; --outline: 74.73% 48.63%, 79.69% 49.45%, 79.69% 45.12%, 74.73% 44.31%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(39) { --face: #c12a2e; --outline: 14.19% 76.10%, 18.48% 77.40%, 21.66% 75.64%, 17.38% 74.33%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(40) { --face: #961e21; --outline: 18.48% 81.73%, 21.66% 79.97%, 21.66% 75.64%, 18.48% 77.40%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(41) { --face: #b5262a; --outline: 14.19% 80.42%, 18.48% 81.73%, 18.48% 77.40%, 14.19% 76.10%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(42) { --face: #1b5039; --outline: 22.51% 33.04%, 58.55% 41.31%, 77.49% 27.36%, 41.45% 19.09%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(43) { --face: #bf901e; --outline: 33.88% 24.77%, 35.44% 23.16%, 35.44% 19.75%, 33.88% 21.36%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(44) { --face: #f4b92a; --outline: 29.96% 20.72%, 33.88% 21.36%, 35.44% 19.75%, 31.52% 19.11%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(45) { --face: #dfa925; --outline: 29.96% 24.13%, 33.88% 24.77%, 33.88% 21.36%, 29.96% 20.72%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(46) { --face: #133d2a; --outline: 61.88% 70.67%, 88.18% 51.30%, 77.49% 27.36%, 58.55% 41.31%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(47) { --face: #153e30; --outline: 0.00% 81.70%, 65.76% 96.79%, 61.66% 64.69%, 13.00% 53.52%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(48) { --face: #961e21; --outline: 28.00% 59.20%, 30.60% 57.28%, 30.60% 52.95%, 28.00% 54.87%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(49) { --face: #c12a2e; --outline: 23.34% 53.80%, 28.00% 54.87%, 30.60% 52.95%, 25.94% 51.88%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(50) { --face: #961e21; --outline: 75.09% 85.78%, 77.69% 83.86%, 77.69% 79.53%, 75.09% 81.45%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(51) { --face: #c12a2e; --outline: 70.42% 80.38%, 75.09% 81.45%, 77.69% 79.53%, 73.03% 78.46%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(52) { --face: #b32629; --outline: 23.34% 58.13%, 28.00% 59.20%, 28.00% 54.87%, 23.34% 53.80%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(53) { --face: #b32629; --outline: 70.42% 84.71%, 75.09% 85.78%, 75.09% 81.45%, 70.42% 80.38%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(54) { --face: #1a4d37; --outline: 11.82% 59.18%, 61.88% 70.67%, 58.55% 41.31%, 22.51% 33.04%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(55) { --face: #1a4831; --outline: 58.00% 45.00%, 76.35% 31.48%, 66.60% 7.48%, 55.04% 16.00%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(56) { --face: #255f42; --outline: 33.40% 11.03%, 55.04% 16.00%, 66.60% 7.48%, 44.96% 2.52%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(57) { --face: #961e21; --outline: 68.98% 62.43%, 70.95% 60.39%, 70.95% 56.06%, 68.98% 58.10%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(58) { --face: #c12a2e; --outline: 64.02% 57.29%, 68.98% 58.10%, 70.95% 56.06%, 65.99% 55.25%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(59) { --face: #f4b92a; --outline: 44.50% 78.07%, 48.78% 79.37%, 51.97% 77.61%, 47.68% 76.30%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(60) { --face: #bf901e; --outline: 48.78% 83.70%, 51.97% 81.94%, 51.97% 77.61%, 48.78% 79.37%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(61) { --face: #b12529; --outline: 64.02% 61.62%, 68.98% 62.43%, 68.98% 58.10%, 64.02% 57.29%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(62) { --face: #e4ad26; --outline: 44.50% 82.39%, 48.78% 83.70%, 48.78% 79.37%, 44.50% 78.07%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(63) { --face: #ecb328; --outline: 44.10% 8.59%, 46.71% 12.37%, 47.63% 3.49%, 45.75% 0.77%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(64) { --face: #f4b92a; --outline: 59.95% 27.34%, 63.33% 28.37%, 65.84% 26.98%, 62.46% 25.95%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(65) { --face: #bf901e; --outline: 63.33% 31.79%, 65.84% 30.40%, 65.84% 26.98%, 63.33% 28.37%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(66) { --face: #f4b92a; --outline: 47.63% 3.49%, 54.25% 2.72%, 52.37% 0.00%, 45.75% 0.77%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(67) { --face: #e4ad26; --outline: 59.95% 30.75%, 63.33% 31.79%, 63.33% 28.37%, 59.95% 27.34%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(68) { --face: #235b3f; --outline: 23.65% 37.12%, 58.00% 45.00%, 55.04% 16.00%, 33.40% 11.03%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(69) { --face: #d19e22; --outline: 46.71% 12.37%, 55.90% 11.30%, 54.25% 2.72%, 47.63% 3.49%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(70) { --face: #961e21; --outline: 46.68% 37.92%, 48.24% 36.31%, 48.24% 32.89%, 46.68% 34.50%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(71) { --face: #bf901e; --outline: 51.11% 59.93%, 53.72% 58.01%, 53.72% 53.68%, 51.11% 55.60%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(72) { --face: #c12a2e; --outline: 42.76% 33.86%, 46.68% 34.50%, 48.24% 32.89%, 44.32% 32.25%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(73) { --face: #f4b92a; --outline: 46.45% 54.53%, 51.11% 55.60%, 53.72% 53.68%, 49.05% 52.61%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(74) { --face: #b12529; --outline: 42.76% 37.28%, 46.68% 37.92%, 46.68% 34.50%, 42.76% 33.86%; }
-.tree-mesh[data-model="Woodland_Decorated"] > span:nth-child(75) { --face: #e2ab26; --outline: 46.45% 58.86%, 51.11% 59.93%, 51.11% 55.60%, 46.45% 54.53%; }
-.tree-mesh[data-model="Alpine_Decorated"] { --model-width: 0.7718; --model-ratio: 0.6376; --origin-x: -50.00%; --origin-y: -97.05%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(1) { --face: #961e21; --outline: 52.28% 65.43%, 54.68% 63.69%, 54.68% 60.01%, 52.28% 61.74%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(2) { --face: #c12a2e; --outline: 46.26% 61.05%, 52.28% 61.74%, 54.68% 60.01%, 48.66% 59.32%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(3) { --face: #b12529; --outline: 46.26% 64.74%, 52.28% 65.43%, 52.28% 61.74%, 46.26% 61.05%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(4) { --face: #f4b92a; --outline: 23.03% 59.00%, 28.23% 60.11%, 32.10% 58.61%, 26.90% 57.49%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(5) { --face: #bf901e; --outline: 28.23% 63.79%, 32.10% 62.29%, 32.10% 58.61%, 28.23% 60.11%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(6) { --face: #e4ad26; --outline: 23.03% 62.68%, 28.23% 63.79%, 28.23% 60.11%, 23.03% 59.00%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(7) { --face: #bf901e; --outline: 81.40% 66.94%, 83.80% 65.21%, 83.80% 61.52%, 81.40% 63.26%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(8) { --face: #f4b92a; --outline: 75.38% 62.57%, 81.40% 63.26%, 83.80% 61.52%, 77.78% 60.83%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(9) { --face: #dfa925; --outline: 75.38% 66.25%, 81.40% 66.94%, 81.40% 63.26%, 75.38% 62.57%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(10) { --face: #c12a2e; --outline: 47.56% 45.67%, 52.76% 46.78%, 56.62% 45.28%, 51.42% 44.17%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(11) { --face: #961e21; --outline: 52.76% 50.47%, 56.62% 48.97%, 56.62% 45.28%, 52.76% 46.78%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(12) { --face: #b5262a; --outline: 47.56% 49.35%, 52.76% 50.47%, 52.76% 46.78%, 47.56% 45.67%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(13) { --face: #3e2a1d; --outline: 52.89% 100.00%, 60.21% 96.22%, 59.59% 68.36%, 52.72% 71.91%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(14) { --face: #bf901e; --outline: 32.75% 48.65%, 35.91% 47.02%, 35.91% 43.33%, 32.75% 44.97%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(15) { --face: #f4b92a; --outline: 27.10% 44.06%, 32.75% 44.97%, 35.91% 43.33%, 30.25% 42.42%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(16) { --face: #c12a2e; --outline: 6.56% 70.29%, 11.76% 71.40%, 15.63% 69.90%, 10.43% 68.79%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(17) { --face: #961e21; --outline: 11.76% 75.08%, 15.63% 73.58%, 15.63% 69.90%, 11.76% 71.40%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(18) { --face: #e2ab26; --outline: 27.10% 47.74%, 32.75% 48.65%, 32.75% 44.97%, 27.10% 44.06%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(19) { --face: #b5262a; --outline: 6.56% 73.97%, 11.76% 75.08%, 11.76% 71.40%, 6.56% 70.29%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(20) { --face: #4b3325; --outline: 39.79% 97.89%, 52.89% 100.00%, 52.72% 71.91%, 40.41% 69.93%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(21) { --face: #523829; --outline: 40.41% 69.93%, 52.72% 71.91%, 59.59% 68.36%, 47.28% 66.37%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(22) { --face: #f4b92a; --outline: 71.05% 46.34%, 76.25% 47.46%, 80.11% 45.95%, 74.91% 44.84%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(23) { --face: #bf901e; --outline: 76.25% 51.14%, 80.11% 49.64%, 80.11% 45.95%, 76.25% 47.46%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(24) { --face: #e4ad26; --outline: 71.05% 50.02%, 76.25% 51.14%, 76.25% 47.46%, 71.05% 46.34%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(25) { --face: #bf901e; --outline: 89.96% 73.61%, 93.12% 71.97%, 93.12% 68.29%, 89.96% 69.92%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(26) { --face: #f4b92a; --outline: 84.30% 69.01%, 89.96% 69.92%, 93.12% 68.29%, 87.46% 67.38%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(27) { --face: #e2ab26; --outline: 84.30% 72.70%, 89.96% 73.61%, 89.96% 69.92%, 84.30% 69.01%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(28) { --face: #961e21; --outline: 18.99% 58.49%, 22.15% 56.86%, 22.15% 53.17%, 18.99% 54.81%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(29) { --face: #164031; --outline: 11.50% 59.38%, 62.40% 67.58%, 88.50% 54.08%, 37.60% 45.89%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(30) { --face: #c12a2e; --outline: 13.33% 53.89%, 18.99% 54.81%, 22.15% 53.17%, 16.49% 52.26%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(31) { --face: #b32629; --outline: 13.33% 57.58%, 18.99% 58.49%, 18.99% 54.81%, 13.33% 53.89%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(32) { --face: #961e21; --outline: 66.00% 36.98%, 68.49% 35.69%, 68.49% 32.78%, 66.00% 34.07%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(33) { --face: #c12a2e; --outline: 61.53% 33.35%, 66.00% 34.07%, 68.49% 32.78%, 64.02% 32.06%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(34) { --face: #b32629; --outline: 61.53% 36.26%, 66.00% 36.98%, 66.00% 34.07%, 61.53% 33.35%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(35) { --face: #0e3024; --outline: 66.10% 93.31%, 100.00% 75.78%, 88.50% 54.08%, 62.40% 67.58%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(36) { --face: #c12a2e; --outline: 13.27% 77.62%, 18.47% 78.73%, 22.33% 77.23%, 17.13% 76.12%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(37) { --face: #961e21; --outline: 18.47% 82.42%, 22.33% 80.91%, 22.33% 77.23%, 18.47% 78.73%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(38) { --face: #bf901e; --outline: 82.03% 56.44%, 84.43% 54.70%, 84.43% 51.02%, 82.03% 52.76%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(39) { --face: #b5262a; --outline: 13.27% 81.30%, 18.47% 82.42%, 18.47% 78.73%, 13.27% 77.62%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(40) { --face: #f4b92a; --outline: 76.01% 52.07%, 82.03% 52.76%, 84.43% 51.02%, 78.41% 50.33%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(41) { --face: #dfa925; --outline: 76.01% 55.75%, 82.03% 56.44%, 82.03% 52.76%, 76.01% 52.07%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(42) { --face: #bf901e; --outline: 30.64% 36.49%, 32.53% 35.12%, 32.53% 32.21%, 30.64% 33.58%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(43) { --face: #f4b92a; --outline: 25.89% 33.04%, 30.64% 33.58%, 32.53% 32.21%, 27.78% 31.67%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(44) { --face: #1b5039; --outline: 20.66% 41.76%, 59.24% 47.98%, 79.34% 37.59%, 40.76% 31.37%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(45) { --face: #dfa925; --outline: 25.89% 35.95%, 30.64% 36.49%, 30.64% 33.58%, 25.89% 33.04%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(46) { --face: #143d2f; --outline: 0.00% 82.66%, 66.10% 93.31%, 62.40% 67.58%, 11.50% 59.38%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(47) { --face: #961e21; --outline: 75.92% 85.29%, 79.08% 83.66%, 79.08% 79.97%, 75.92% 81.61%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(48) { --face: #c12a2e; --outline: 70.26% 80.69%, 75.92% 81.61%, 79.08% 79.97%, 73.42% 79.06%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(49) { --face: #133d2a; --outline: 62.84% 73.31%, 90.76% 58.87%, 79.34% 37.59%, 59.24% 47.98%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(50) { --face: #b32629; --outline: 70.26% 84.38%, 75.92% 85.29%, 75.92% 81.61%, 70.26% 80.69%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(51) { --face: #961e21; --outline: 26.65% 64.23%, 29.81% 62.60%, 29.81% 58.91%, 26.65% 60.54%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(52) { --face: #c12a2e; --outline: 21.00% 59.63%, 26.65% 60.54%, 29.81% 58.91%, 24.15% 58.00%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(53) { --face: #bf901e; --outline: 54.73% 18.45%, 56.63% 17.08%, 56.63% 14.17%, 54.73% 15.55%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(54) { --face: #f4b92a; --outline: 49.98% 15.00%, 54.73% 15.55%, 56.63% 14.17%, 51.87% 13.63%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(55) { --face: #c12a2e; --outline: 35.11% 19.01%, 39.22% 19.89%, 42.27% 18.70%, 38.16% 17.82%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(56) { --face: #961e21; --outline: 39.22% 22.80%, 42.27% 21.61%, 42.27% 18.70%, 39.22% 19.89%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(57) { --face: #b32629; --outline: 21.00% 63.32%, 26.65% 64.23%, 26.65% 60.54%, 21.00% 59.63%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(58) { --face: #b5262a; --outline: 35.11% 21.92%, 39.22% 22.80%, 39.22% 19.89%, 35.11% 19.01%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(59) { --face: #dfa925; --outline: 49.98% 17.91%, 54.73% 18.45%, 54.73% 15.55%, 49.98% 15.00%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(60) { --face: #f4b92a; --outline: 43.64% 78.49%, 48.84% 79.60%, 52.70% 78.10%, 47.50% 76.99%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(61) { --face: #bf901e; --outline: 48.84% 83.29%, 52.70% 81.79%, 52.70% 78.10%, 48.84% 79.60%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(62) { --face: #e4ad26; --outline: 43.64% 82.17%, 48.84% 83.29%, 48.84% 79.60%, 43.64% 78.49%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(63) { --face: #1a4d37; --outline: 9.24% 64.68%, 62.84% 73.31%, 59.24% 47.98%, 20.66% 41.76%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(64) { --face: #961e21; --outline: 70.67% 66.67%, 73.07% 64.93%, 73.07% 61.25%, 70.67% 62.98%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(65) { --face: #c12a2e; --outline: 64.65% 62.29%, 70.67% 62.98%, 73.07% 61.25%, 67.05% 60.55%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(66) { --face: #255f42; --outline: 29.00% 25.30%, 56.54% 29.74%, 71.00% 22.26%, 43.46% 17.82%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(67) { --face: #1a4831; --outline: 59.61% 53.09%, 80.88% 42.09%, 71.00% 22.26%, 56.54% 29.74%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(68) { --face: #b12529; --outline: 64.65% 65.97%, 70.67% 66.67%, 70.67% 62.98%, 64.65% 62.29%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(69) { --face: #f4b92a; --outline: 62.11% 38.65%, 66.21% 39.53%, 69.27% 38.35%, 65.16% 37.47%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(70) { --face: #bf901e; --outline: 66.21% 42.44%, 69.27% 41.26%, 69.27% 38.35%, 66.21% 39.53%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(71) { --face: #961e21; --outline: 65.97% 27.00%, 68.46% 25.71%, 68.46% 22.81%, 65.97% 24.10%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(72) { --face: #c12a2e; --outline: 61.50% 23.38%, 65.97% 24.10%, 68.46% 22.81%, 63.99% 22.09%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(73) { --face: #bf901e; --outline: 51.40% 64.25%, 54.55% 62.62%, 54.55% 58.94%, 51.40% 60.57%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(74) { --face: #f4b92a; --outline: 45.74% 59.66%, 51.40% 60.57%, 54.55% 58.94%, 48.90% 58.03%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(75) { --face: #e4ad26; --outline: 62.11% 41.56%, 66.21% 42.44%, 66.21% 39.53%, 62.11% 38.65%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(76) { --face: #b32629; --outline: 61.50% 26.28%, 65.97% 27.00%, 65.97% 24.10%, 61.50% 23.38%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(77) { --face: #235b3f; --outline: 19.12% 46.57%, 59.61% 53.09%, 56.54% 29.74%, 29.00% 25.30%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(78) { --face: #e2ab26; --outline: 45.74% 63.34%, 51.40% 64.25%, 51.40% 60.57%, 45.74% 59.66%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(79) { --face: #961e21; --outline: 46.14% 47.43%, 48.03% 46.06%, 48.03% 43.15%, 46.14% 44.52%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(80) { --face: #c12a2e; --outline: 41.39% 43.98%, 46.14% 44.52%, 48.03% 43.15%, 43.28% 42.60%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(81) { --face: #b12529; --outline: 41.39% 46.88%, 46.14% 47.43%, 46.14% 44.52%, 41.39% 43.98%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(82) { --face: #1a4831; --outline: 56.35% 35.03%, 71.64% 27.12%, 62.33% 6.92%, 53.62% 11.42%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(83) { --face: #255f42; --outline: 37.67% 8.85%, 53.62% 11.42%, 62.33% 6.92%, 46.38% 4.35%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(84) { --face: #f4b92a; --outline: 36.40% 21.63%, 40.51% 22.51%, 43.56% 21.33%, 39.45% 20.44%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(85) { --face: #bf901e; --outline: 40.51% 25.42%, 43.56% 24.23%, 43.56% 21.33%, 40.51% 22.51%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(86) { --face: #e4ad26; --outline: 36.40% 24.54%, 40.51% 25.42%, 40.51% 22.51%, 36.40% 21.63%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(87) { --face: #235a3f; --outline: 28.36% 30.52%, 56.35% 35.03%, 53.62% 11.42%, 37.67% 8.85%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(88) { --face: #ecb328; --outline: 42.84% 7.31%, 46.00% 10.53%, 47.12% 2.97%, 44.85% 0.66%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(89) { --face: #f4b92a; --outline: 47.12% 2.97%, 55.15% 2.32%, 52.88% 0.00%, 44.85% 0.66%; }
-.tree-mesh[data-model="Alpine_Decorated"] > span:nth-child(90) { --face: #d19e22; --outline: 46.00% 10.53%, 57.16% 9.62%, 55.15% 2.32%, 47.12% 2.97%; }
-.tree-mesh[data-model="Storybook_Decorated"] { --model-width: 1.0331; --model-ratio: 0.9682; --origin-x: -50.00%; --origin-y: -95.59%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(1) { --face: #961e21; --outline: 51.32% 59.62%, 53.11% 57.65%, 53.11% 53.48%, 51.32% 55.45%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(2) { --face: #c12a2e; --outline: 46.82% 54.66%, 51.32% 55.45%, 53.11% 53.48%, 48.61% 52.69%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(3) { --face: #b12529; --outline: 46.82% 58.84%, 51.32% 59.62%, 51.32% 55.45%, 46.82% 54.66%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(4) { --face: #f4b92a; --outline: 23.78% 53.64%, 27.67% 54.90%, 30.56% 53.20%, 26.67% 51.94%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(5) { --face: #bf901e; --outline: 27.67% 59.08%, 30.56% 57.38%, 30.56% 53.20%, 27.67% 54.90%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(6) { --face: #e4ad26; --outline: 23.78% 57.82%, 27.67% 59.08%, 27.67% 54.90%, 23.78% 53.64%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(7) { --face: #c12a2e; --outline: 48.81% 40.98%, 52.70% 42.25%, 55.58% 40.54%, 51.70% 39.28%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(8) { --face: #961e21; --outline: 52.70% 46.43%, 55.58% 44.72%, 55.58% 40.54%, 52.70% 42.25%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(9) { --face: #b5262a; --outline: 48.81% 45.16%, 52.70% 46.43%, 52.70% 42.25%, 48.81% 40.98%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(10) { --face: #bf901e; --outline: 80.76% 64.12%, 82.55% 62.15%, 82.55% 57.97%, 80.76% 59.94%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(11) { --face: #f4b92a; --outline: 76.27% 59.16%, 80.76% 59.94%, 82.55% 57.97%, 78.06% 57.19%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(12) { --face: #dfa925; --outline: 76.27% 63.34%, 80.76% 64.12%, 80.76% 59.94%, 76.27% 59.16%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(13) { --face: #bf901e; --outline: 32.01% 45.56%, 34.37% 43.71%, 34.37% 39.53%, 32.01% 41.39%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(14) { --face: #f4b92a; --outline: 27.79% 40.35%, 32.01% 41.39%, 34.37% 39.53%, 30.15% 38.50%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(15) { --face: #e2ab26; --outline: 27.79% 44.53%, 32.01% 45.56%, 32.01% 41.39%, 27.79% 40.35%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(16) { --face: #c12a2e; --outline: 7.64% 68.42%, 11.52% 69.68%, 14.41% 67.98%, 10.52% 66.71%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(17) { --face: #961e21; --outline: 11.52% 73.86%, 14.41% 72.16%, 14.41% 67.98%, 11.52% 69.68%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(18) { --face: #b5262a; --outline: 7.64% 72.59%, 11.52% 73.86%, 11.52% 69.68%, 7.64% 68.42%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(19) { --face: #f4b92a; --outline: 72.34% 43.79%, 76.23% 45.06%, 79.12% 43.36%, 75.23% 42.09%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(20) { --face: #bf901e; --outline: 76.23% 49.24%, 79.12% 47.54%, 79.12% 43.36%, 76.23% 45.06%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(21) { --face: #e4ad26; --outline: 72.34% 47.97%, 76.23% 49.24%, 76.23% 45.06%, 72.34% 43.79%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(22) { --face: #3e2a1d; --outline: 52.85% 100.00%, 60.05% 94.35%, 59.45% 62.75%, 52.68% 68.07%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(23) { --face: #4c3325; --outline: 39.95% 96.84%, 52.85% 100.00%, 52.68% 68.07%, 40.55% 65.10%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(24) { --face: #961e21; --outline: 66.07% 36.15%, 67.93% 34.69%, 67.93% 31.39%, 66.07% 32.85%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(25) { --face: #c12a2e; --outline: 62.73% 32.03%, 66.07% 32.85%, 67.93% 31.39%, 64.60% 30.57%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(26) { --face: #b32629; --outline: 62.73% 35.33%, 66.07% 36.15%, 66.07% 32.85%, 62.73% 32.03%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(27) { --face: #523829; --outline: 40.55% 65.10%, 52.68% 68.07%, 59.45% 62.75%, 47.32% 59.78%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(28) { --face: #bf901e; --outline: 89.73% 74.12%, 92.09% 72.27%, 92.09% 68.09%, 89.73% 69.94%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(29) { --face: #f4b92a; --outline: 85.51% 68.91%, 89.73% 69.94%, 92.09% 68.09%, 87.87% 67.05%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(30) { --face: #e2ab26; --outline: 85.51% 73.08%, 89.73% 74.12%, 89.73% 69.94%, 85.51% 68.91%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(31) { --face: #961e21; --outline: 18.56% 58.61%, 20.92% 56.76%, 20.92% 52.58%, 18.56% 54.43%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(32) { --face: #c12a2e; --outline: 14.33% 53.40%, 18.56% 54.43%, 20.92% 52.58%, 16.69% 51.54%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(33) { --face: #164031; --outline: 11.00% 61.15%, 63.05% 73.88%, 89.00% 53.50%, 36.95% 40.77%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(34) { --face: #b32629; --outline: 14.33% 57.58%, 18.56% 58.61%, 18.56% 54.43%, 14.33% 53.40%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(35) { --face: #bf901e; --outline: 29.51% 36.97%, 30.93% 35.42%, 30.93% 32.12%, 29.51% 33.68%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(36) { --face: #bf901e; --outline: 81.95% 57.61%, 83.74% 55.64%, 83.74% 51.46%, 81.95% 53.43%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(37) { --face: #f4b92a; --outline: 25.97% 33.06%, 29.51% 33.68%, 30.93% 32.12%, 27.38% 31.50%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(38) { --face: #f4b92a; --outline: 77.46% 52.65%, 81.95% 53.43%, 83.74% 51.46%, 79.25% 50.68%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(39) { --face: #dfa925; --outline: 25.97% 36.35%, 29.51% 36.97%, 29.51% 33.68%, 25.97% 33.06%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(40) { --face: #bf901e; --outline: 54.23% 17.87%, 55.64% 16.32%, 55.64% 13.02%, 54.23% 14.57%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(41) { --face: #dfa925; --outline: 77.46% 56.83%, 81.95% 57.61%, 81.95% 53.43%, 77.46% 52.65%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(42) { --face: #f4b92a; --outline: 50.68% 13.95%, 54.23% 14.57%, 55.64% 13.02%, 52.09% 12.40%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(43) { --face: #dfa925; --outline: 50.68% 17.25%, 54.23% 17.87%, 54.23% 14.57%, 50.68% 13.95%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(44) { --face: #c12a2e; --outline: 35.62% 18.36%, 38.69% 19.35%, 40.96% 18.01%, 37.90% 17.01%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(45) { --face: #961e21; --outline: 38.69% 22.65%, 40.96% 21.31%, 40.96% 18.01%, 38.69% 19.35%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(46) { --face: #b5262a; --outline: 35.62% 21.65%, 38.69% 22.65%, 38.69% 19.35%, 35.62% 18.36%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(47) { --face: #1b5039; --outline: 18.34% 43.60%, 59.97% 53.78%, 81.66% 36.75%, 40.03% 26.56%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(48) { --face: #0e3024; --outline: 66.73% 99.23%, 100.00% 73.10%, 89.00% 53.50%, 63.05% 73.88%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(49) { --face: #c12a2e; --outline: 14.62% 79.39%, 18.50% 80.65%, 21.39% 78.95%, 17.50% 77.69%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(50) { --face: #961e21; --outline: 18.50% 84.83%, 21.39% 83.13%, 21.39% 78.95%, 18.50% 80.65%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(51) { --face: #b5262a; --outline: 14.62% 83.57%, 18.50% 84.83%, 18.50% 80.65%, 14.62% 79.39%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(52) { --face: #133d2a; --outline: 62.79% 79.18%, 90.60% 57.34%, 81.66% 36.75%, 59.97% 53.78%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(53) { --face: #255f42; --outline: 26.70% 26.87%, 57.32% 34.36%, 73.30% 21.81%, 42.68% 14.32%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(54) { --face: #961e21; --outline: 26.32% 67.44%, 28.68% 65.59%, 28.68% 61.41%, 26.32% 63.26%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(55) { --face: #c12a2e; --outline: 22.09% 62.23%, 26.32% 63.26%, 28.68% 61.41%, 24.45% 60.38%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(56) { --face: #153e30; --outline: 0.00% 82.90%, 66.73% 99.23%, 63.05% 73.88%, 11.00% 61.15%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(57) { --face: #b32629; --outline: 22.09% 66.41%, 26.32% 67.44%, 26.32% 63.26%, 22.09% 62.23%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(58) { --face: #961e21; --outline: 75.94% 89.47%, 78.30% 87.62%, 78.30% 83.44%, 75.94% 85.29%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(59) { --face: #c12a2e; --outline: 71.71% 84.26%, 75.94% 85.29%, 78.30% 83.44%, 74.07% 82.41%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(60) { --face: #1a4831; --outline: 59.89% 59.43%, 81.49% 42.47%, 73.30% 21.81%, 57.32% 34.36%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(61) { --face: #b32629; --outline: 71.71% 88.44%, 75.94% 89.47%, 75.94% 85.29%, 71.71% 84.26%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(62) { --face: #961e21; --outline: 66.08% 29.24%, 67.94% 27.78%, 67.94% 24.48%, 66.08% 25.94%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(63) { --face: #c12a2e; --outline: 62.74% 25.12%, 66.08% 25.94%, 67.94% 24.48%, 64.61% 23.66%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(64) { --face: #b32629; --outline: 62.74% 28.42%, 66.08% 29.24%, 66.08% 25.94%, 62.74% 25.12%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(65) { --face: #1a4e37; --outline: 9.40% 66.12%, 62.79% 79.18%, 59.97% 53.78%, 18.34% 43.60%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(66) { --face: #961e21; --outline: 70.38% 71.12%, 72.17% 69.15%, 72.17% 64.97%, 70.38% 66.94%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(67) { --face: #c12a2e; --outline: 65.88% 66.15%, 70.38% 66.94%, 72.17% 64.97%, 67.67% 64.18%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(68) { --face: #f4b92a; --outline: 63.70% 42.04%, 66.76% 43.04%, 69.04% 41.69%, 65.97% 40.69%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(69) { --face: #bf901e; --outline: 66.76% 46.34%, 69.04% 44.99%, 69.04% 41.69%, 66.76% 43.04%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(70) { --face: #255f42; --outline: 36.56% 10.42%, 54.20% 14.73%, 63.44% 7.47%, 45.80% 3.16%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(71) { --face: #1a4831; --outline: 56.88% 39.54%, 72.03% 27.65%, 63.44% 7.47%, 54.20% 14.73%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(72) { --face: #e4ad26; --outline: 63.70% 45.34%, 66.76% 46.34%, 66.76% 43.04%, 63.70% 42.04%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(73) { --face: #b12529; --outline: 65.88% 70.33%, 70.38% 71.12%, 70.38% 66.94%, 65.88% 66.15%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(74) { --face: #f4b92a; --outline: 45.23% 82.97%, 49.12% 84.23%, 52.00% 82.53%, 48.12% 81.26%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(75) { --face: #bf901e; --outline: 49.12% 88.41%, 52.00% 86.71%, 52.00% 82.53%, 49.12% 84.23%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(76) { --face: #235b3f; --outline: 18.51% 49.31%, 59.89% 59.43%, 57.32% 34.36%, 26.70% 26.87%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(77) { --face: #e4ad26; --outline: 45.23% 87.15%, 49.12% 88.41%, 49.12% 84.23%, 45.23% 82.97%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(78) { --face: #ecb328; --outline: 44.65% 8.30%, 47.02% 11.95%, 47.85% 3.38%, 46.15% 0.75%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(79) { --face: #961e21; --outline: 45.66% 52.38%, 47.08% 50.83%, 47.08% 47.53%, 45.66% 49.08%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(80) { --face: #f4b92a; --outline: 37.23% 24.07%, 40.29% 25.07%, 42.57% 23.73%, 39.51% 22.73%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(81) { --face: #bf901e; --outline: 40.29% 28.37%, 42.57% 27.03%, 42.57% 23.73%, 40.29% 25.07%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(82) { --face: #c12a2e; --outline: 42.11% 48.46%, 45.66% 49.08%, 47.08% 47.53%, 43.53% 46.91%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(83) { --face: #f4b92a; --outline: 47.85% 3.38%, 53.85% 2.63%, 52.15% 0.00%, 46.15% 0.75%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(84) { --face: #e4ad26; --outline: 37.23% 27.37%, 40.29% 28.37%, 40.29% 25.07%, 37.23% 24.07%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(85) { --face: #b12529; --outline: 42.11% 51.76%, 45.66% 52.38%, 45.66% 49.08%, 42.11% 48.46%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(86) { --face: #235c40; --outline: 27.97% 32.47%, 56.88% 39.54%, 54.20% 14.73%, 36.56% 10.42%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(87) { --face: #d19e22; --outline: 47.02% 11.95%, 55.35% 10.91%, 53.85% 2.63%, 47.85% 3.38%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(88) { --face: #bf901e; --outline: 50.83% 69.49%, 53.19% 67.63%, 53.19% 63.45%, 50.83% 65.31%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(89) { --face: #f4b92a; --outline: 46.60% 64.27%, 50.83% 65.31%, 53.19% 63.45%, 48.96% 62.42%; }
-.tree-mesh[data-model="Storybook_Decorated"] > span:nth-child(90) { --face: #e2ab26; --outline: 46.60% 68.45%, 50.83% 69.49%, 50.83% 65.31%, 46.60% 64.27%; }
 
 .town-soundtrack {
   position: fixed;
@@ -822,4 +555,153 @@ body:has(.grid .row > i:hover) .cloud-bank {
 
 @media (prefers-reduced-motion: reduce) {
   .santa-gift { display: none; }
+}
+
+/* After Santa leaves, hold on black before revealing the village. */
+.town-finale {
+  display: none;
+}
+
+@supports (opacity: if(style(--winter-phase: 2): 1; else: 0)) {
+  .town-finale {
+    --finale-start: calc(var(--flight-start) + var(--flight-time) + 650ms);
+    --town-reveal: calc(var(--finale-start) + 1250ms);
+    --town-reveal-length: 1500ms;
+    --outro-start: calc(var(--town-reveal) + var(--town-reveal-length) + 4s);
+    position: fixed;
+    z-index: 6;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    animation: finale-fade 900ms ease-in var(--finale-start) forwards;
+    animation-play-state: var(--start-planting, paused);
+  }
+
+  .finale-art {
+    position: relative;
+    /* The rendered base is 90.72% of the PNG width. Align its front tip with the original tile. */
+    width: calc(var(--terrain-width) / .90723);
+    transform: translateY(calc(var(--map-center-y) - 50dvh - var(--terrain-width) * .03786));
+    height: auto;
+    opacity: 0;
+    animation: finale-fade var(--town-reveal-length) ease-out var(--town-reveal) forwards;
+    animation-play-state: var(--start-planting, paused);
+  }
+
+  .town-finale ~ .town-soundtrack {
+    z-index: 7;
+  }
+}
+
+@keyframes finale-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .town-finale,
+  .finale-art { animation-duration: 1ms; }
+}
+
+.finale-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Align these glows with the rendered bulbs so they resize with the PNG. */
+.finale-bulb {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(3px, .65vw, 9px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffde80;
+  background: currentColor;
+  box-shadow: 0 0 8px 2px currentColor;
+  opacity: .6;
+  animation: holiday-twinkle var(--period) ease-in-out var(--stagger) infinite;
+}
+
+@keyframes holiday-twinkle {
+  0%, 100% { color: #ffd978; opacity: .8; }
+  25% { color: #ff6479; opacity: .55; }
+  48% { color: #8df5c8; opacity: .85; }
+  62% { color: #8dc7ff; opacity: .35; }
+  83% { color: #c5a2ff; opacity: .72; }
+}
+
+.finale-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.finale-snow--flurry {
+  right: auto;
+  width: 57%;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 80%, transparent);
+}
+
+.finale-snow--light {
+  left: auto;
+  width: 48%;
+  opacity: .65;
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 92%, transparent);
+}
+
+.finale-flake {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #edf6ff;
+  opacity: 0;
+  animation: finale-snowfall var(--period) linear var(--stagger) infinite;
+}
+
+@keyframes finale-snowfall {
+  0% { transform: translate(0, -2dvh); opacity: 0; }
+  14%, 68% { opacity: .6; }
+  100% { transform: translate(14px, 92dvh); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale-bulb, .finale-flake { animation: none; }
+}
+
+.town-greeting {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: #000;
+  opacity: 0;
+  animation: finale-fade 1100ms ease-in-out var(--outro-start) forwards;
+  animation-play-state: var(--start-planting, paused);
+}
+
+.town-greeting p {
+  margin: 0;
+  color: #fff6e4;
+  font: 400 clamp(2rem, 8vw, 5.5rem) Georgia, serif;
+  text-align: center;
+  opacity: 0;
+  animation: finale-fade 2400ms ease-out calc(var(--outro-start) + 1450ms) forwards;
+  animation-play-state: var(--start-planting, paused);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .town-greeting,
+  .town-greeting p { animation-duration: 1ms; }
 }
