@@ -17,37 +17,11 @@ body {
   width: 100vw;
   height: 100dvh;
   overflow: hidden;
-  counter-reset: row;
 }
 .row {
   display: grid;
   grid-template-columns: repeat(24, var(--hover-square));
   height: var(--hover-square);
-  counter-increment: row;
-  counter-reset: column;
-}
-.row > i {
-  border-right: 1px solid #bbb;
-  border-bottom: 1px solid #bbb;
-  counter-increment: column;
-}
-.row > i:hover {
-  background: #90caf9;
-}
-.readout,
-.row > i:hover::after {
-  position: fixed;
-  z-index: 1;
-  top: 8px;
-  left: 8px;
-  text-shadow: 0 0 3px #fff;
-  pointer-events: none;
-}
-.grid:has(.row > i:hover) + .readout {
-  visibility: hidden;
-}
-.row > i:hover::after {
-  content: "Column " counter(column) ", row " counter(row);
 }
 .terrain-tile {
   position: fixed;
@@ -626,14 +600,72 @@ body:has(.grid .row > i:hover) .cloud-bank {
   .town-finale,
   .finale-art {
     animation-duration: 1ms;
-    transform: translateY(calc(var(--map-center-y) - 50dvh - var(--terrain-width) * .03786));
   }
+  .finale-effects { display: none; }
 }
 
 .finale-art img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Animate light and snow over the still town render. */
+.finale-effects,
+.finale-effects::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.finale-effects::after {
+  content: "";
+  background-image:
+    radial-gradient(circle at 18px 24px, #f4faff 1px, transparent 1.7px),
+    radial-gradient(circle at 56px 48px, #d7eaffb0 1px, transparent 1.6px),
+    radial-gradient(circle at 72px 15px, #f4faff 1.5px, transparent 2px);
+  background-size: 103px 127px, 157px 173px, 199px 211px;
+  animation: town-snow 5s linear infinite;
+}
+
+@keyframes town-snow {
+  to { background-position: 0 127px, 0 173px, 0 211px; }
+}
+
+.finale-light,
+.finale-fire {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.finale-light {
+  left: var(--x);
+  top: var(--y);
+  width: .7%;
+  aspect-ratio: 1;
+  background: var(--light);
+  box-shadow: 0 0 7px var(--light);
+  animation: town-twinkle 2.6s ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes town-twinkle {
+  from { opacity: .15; }
+  to { opacity: .85; }
+}
+
+.finale-fire {
+  left: 62.3%;
+  top: 44.8%;
+  width: 9%;
+  aspect-ratio: 1;
+  background: radial-gradient(#ffe398a8, #ff802248 35%, transparent 69%);
+  animation: town-fire 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes town-fire {
+  0%, 48%, 100% { opacity: .38; scale: .85; }
+  22%, 75% { opacity: .92; scale: 1.14; }
 }
 
 .town-greeting {
