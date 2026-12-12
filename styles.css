@@ -14,6 +14,8 @@ body {
 }
 .grid {
   position: relative;
+  /* Keep the hover targets interactive without drawing the grid. */
+  opacity: 0;
   width: 100vw;
   height: 100dvh;
   overflow: hidden;
