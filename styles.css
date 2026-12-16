@@ -274,6 +274,12 @@ body:has(.grid .row > i:hover) .cloud-bank {
 
 }
 
+@property --pine-brightness {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 @property --tree-growth {
   syntax: "<number>";
   inherits: false;
@@ -297,6 +303,8 @@ body:has(.grid .row > i:hover) .cloud-bank {
   .planting {
     display: block;
     --land-height: calc(var(--terrain-width) / 1.48);
+    animation: pine-dusk 3s ease-in-out var(--dusk-delay) forwards;
+    animation-play-state: var(--start-planting);
   }
 
   .terrain-tile {
@@ -317,19 +325,15 @@ body:has(.grid .row > i:hover) .cloud-bank {
     animation-play-state: var(--start-planting);
   }
 
-  .tree-mesh {
+  .pine-image {
     position: absolute;
-    width: calc(clamp(34px, var(--terrain-width) / 5.8, 164px) * var(--model-width));
-    aspect-ratio: var(--model-ratio);
+    width: calc(clamp(34px, var(--terrain-width) / 5.8, 164px) * .92);
+    --origin-x: -43.96%;
+    --origin-y: -95.49%;
+    height: auto;
+    filter: brightness(var(--pine-brightness));
     transform: translate(var(--origin-x), var(--origin-y)) scale(calc(clamp(0, calc((var(--growth) - .42) / .58), 1) * var(--tree-size, 1))) rotate(var(--tree-tilt, 0deg));
     transform-origin: calc(-1 * var(--origin-x)) calc(-1 * var(--origin-y));
-  }
-
-  .tree-mesh > span {
-    position: absolute;
-    inset: 0;
-    clip-path: polygon(var(--outline));
-    background: var(--face);
   }
 
   .planting-seed {
@@ -369,6 +373,10 @@ body:has(.grid .row > i:hover) .cloud-bank {
   to { filter: brightness(.59) saturate(.86); }
 }
 
+@keyframes pine-dusk {
+  to { --pine-brightness: .65; }
+}
+
 @keyframes forest-dusk {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -376,47 +384,14 @@ body:has(.grid .row > i:hover) .cloud-bank {
 
 @media (prefers-reduced-motion: reduce) {
   .planting-spot,
-  .night-sky, .terrain-tile { animation-duration: 100ms; }
+  .planting, .night-sky, .terrain-tile { animation-duration: 100ms; }
   .planting-seed { display: none; }
 }
 
-.tree-mesh[data-model="Snowy_Pine_Voxel"],
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] { --model-width: .92; --model-ratio: 0.7480; --origin-x: -43.96%; --origin-y: -95.49%; }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span { clip-path: var(--outline); }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(1) { --face: #153e2e; --outline: shape(evenodd from 55.135% 24.100%, line to 63.784% 18.853%, line to 63.784% 7.016%, line to 55.135% 12.263%, close, move to 59.459% 39.231%, line to 68.108% 33.984%, line to 68.108% 28.066%, line to 63.784% 30.689%, line to 63.784% 24.771%, line to 55.135% 30.018%, line to 55.135% 35.936%, line to 59.459% 33.313%, close, move to 72.432% 34.801%, line to 72.432% 31.360%, line to 68.108% 33.984%, close, move to 62.883% 55.156%, line to 62.883% 61.074%, line to 71.531% 55.827%, line to 71.531% 49.909%, close, move to 50.811% 56.315%, line to 50.811% 62.233%, line to 55.135% 59.610%, line to 55.135% 53.691%, close, move to 66.306% 76.998%, line to 66.306% 82.916%, line to 70.630% 80.293%, line to 70.630% 74.375%, close, move to 54.234% 78.158%, line to 54.234% 84.076%, line to 58.558% 81.452%, line to 58.558% 75.534%, close, move to 57.658% 88.164%, line to 57.658% 94.082%, line to 57.658% 100.000%, line to 61.982% 97.376%, line to 61.982% 85.540%, close, move to 69.730% 92.922%, line to 69.730% 98.841%, line to 82.703% 90.970%, line to 82.703% 79.134%, line to 74.054% 84.381%, line to 74.054% 90.299%, close, move to 75.856% 47.285%, line to 75.856% 35.448%, line to 71.531% 38.072%, line to 71.531% 49.909%, close, move to 70.630% 62.538%, line to 70.630% 68.456%, line to 74.955% 65.833%, line to 74.955% 71.751%, line to 79.279% 69.128%, line to 79.279% 75.046%, line to 87.928% 69.799%, line to 87.928% 63.881%, line to 83.603% 66.504%, line to 83.603% 60.586%, line to 79.279% 63.209%, line to 79.279% 57.291%, close, move to 91.351% 73.887%, line to 91.351% 85.723%, line to 100.000% 80.476%, line to 100.000% 68.639%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(2) { --face: #1c4d3a; --outline: shape(evenodd from 39.640% 9.335%, line to 39.640% 33.008%, line to 31.892% 31.544%, line to 31.892% 37.462%, line to 47.388% 40.390%, line to 47.388% 34.472%, line to 55.135% 35.936%, line to 55.135% 30.018%, line to 47.388% 28.554%, line to 47.388% 22.636%, line to 55.135% 24.100%, line to 55.135% 12.263%, close, move to 27.567% 46.004%, line to 27.567% 42.563%, line to 24.144% 41.916%, line to 24.144% 53.752%, line to 27.567% 54.399%, line to 27.567% 51.922%, line to 35.315% 53.386%, line to 35.315% 47.468%, close, move to 35.315% 53.386%, line to 35.315% 59.305%, line to 50.811% 62.233%, line to 50.811% 56.315%, close, move to 15.495% 67.395%, line to 15.495% 59.000%, line to 19.820% 56.376%, line to 12.072% 54.912%, line to 12.072% 66.748%, close, move to 38.739% 63.392%, line to 38.739% 69.310%, line to 46.487% 70.775%, line to 46.487% 64.857%, close, move to 38.739% 69.310%, line to 23.243% 66.382%, line to 23.243% 72.300%, line to 15.495% 70.836%, line to 15.495% 76.754%, line to 30.991% 79.683%, line to 30.991% 73.764%, line to 38.739% 75.229%, close, move to 3.423% 89.750%, line to 18.919% 92.679%, line to 18.919% 80.842%, line to 11.171% 79.378%, line to 11.171% 85.296%, line to 3.423% 83.832%, close, move to 34.415% 95.607%, line to 57.658% 100.000%, line to 57.658% 88.164%, line to 42.162% 85.235%, line to 42.162% 91.153%, line to 34.415% 89.689%, close, move to 55.135% 53.691%, line to 55.135% 59.610%, line to 62.883% 61.074%, line to 62.883% 55.156%, close, move to 58.558% 75.534%, line to 58.558% 81.452%, line to 66.306% 82.916%, line to 66.306% 76.998%, close, move to 46.487% 76.693%, line to 46.487% 82.611%, line to 54.234% 84.076%, line to 54.234% 78.158%, close, move to 61.982% 97.376%, line to 69.730% 98.841%, line to 69.730% 92.922%, line to 61.982% 91.458%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(3) { --face: #1f5540; --outline: shape(evenodd from 52.613% 1.464%, line to 44.865% -0.000%, line to 40.540% 2.624%, line to 48.288% 4.088%, close, move to 55.135% 12.263%, line to 63.784% 7.016%, line to 56.036% 5.552%, line to 51.712% 8.176%, line to 43.964% 6.711%, line to 39.640% 9.335%, close, move to 16.396% 52.288%, line to 12.072% 54.912%, line to 19.820% 56.376%, line to 24.144% 53.752%, close, move to 55.135% 59.610%, line to 50.811% 62.233%, line to 58.558% 63.697%, line to 62.883% 61.074%, close, move to 50.811% 62.233%, line to 43.063% 60.769%, line to 38.739% 63.392%, line to 46.487% 64.857%, close, move to 12.072% 69.225%, line to 12.072% 66.748%, line to 12.072% 66.501%, line to 8.649% 68.578%, close, move to 7.748% 75.290%, line to 15.495% 76.754%, line to 15.495% 73.313%, line to 12.072% 72.666%, close, move to 23.243% 78.218%, line to 15.495% 76.754%, line to 11.171% 79.378%, line to 18.919% 80.842%, close, move to 57.658% 88.164%, line to 66.306% 82.916%, line to 58.558% 81.452%, line to 54.234% 84.076%, line to 46.487% 82.611%, line to 42.162% 85.235%, close, move to 68.108% 30.543%, line to 68.108% 33.984%, line to 72.432% 31.360%, close, move to 75.856% 35.448%, line to 68.108% 33.984%, line to 63.784% 36.608%, line to 71.531% 38.072%, close, move to 70.630% 62.538%, line to 79.279% 57.291%, line to 71.531% 55.827%, line to 62.883% 61.074%, close, move to 91.351% 73.887%, line to 95.676% 71.263%, line to 100.000% 68.639%, line to 87.928% 66.358%, line to 87.928% 69.799%, line to 83.603% 72.422%, close, move to 74.054% 84.381%, line to 78.378% 81.757%, line to 82.703% 79.134%, line to 74.955% 77.669%, line to 66.306% 82.916%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(4) { --face: #22553f; --outline: shape(evenodd from 63.784% 24.771%, line to 68.108% 22.148%, line to 68.108% 4.393%, line to 63.784% 7.016%, close, move to 59.459% 33.313%, line to 55.135% 35.936%, line to 55.135% 41.855%, line to 59.459% 39.231%, close, move to 55.135% 53.691%, line to 55.135% 47.773%, line to 55.135% 41.855%, line to 50.811% 44.478%, line to 50.811% 56.315%, close, move to 62.883% 49.238%, line to 62.883% 55.156%, line to 71.531% 49.909%, line to 71.531% 38.072%, line to 67.207% 40.695%, line to 67.207% 46.614%, close, move to 58.558% 75.534%, line to 58.558% 63.697%, line to 54.234% 66.321%, line to 54.234% 78.158%, close, move to 75.856% 47.285%, line to 71.531% 49.909%, line to 71.531% 55.827%, line to 75.856% 53.203%, close, move to 87.928% 57.962%, line to 83.603% 60.586%, line to 83.603% 66.504%, line to 87.928% 63.881%, close, move to 92.252% 67.175%, line to 96.576% 67.992%, line to 96.576% 64.552%, close, move to 70.630% 68.456%, line to 66.306% 71.080%, line to 66.306% 76.998%, line to 70.630% 74.375%, close, move to 70.630% 80.293%, line to 79.279% 75.046%, line to 79.279% 69.128%, line to 70.630% 74.375%, close, move to 87.027% 82.428%, line to 87.027% 88.347%, line to 91.351% 85.723%, line to 91.351% 79.805%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(5) { --face: #2b684e; --outline: shape(evenodd from 31.892% 25.625%, line to 39.640% 27.090%, line to 39.640% 9.335%, line to 31.892% 7.871%, close, move to 27.567% 51.922%, line to 27.567% 57.840%, line to 35.315% 59.305%, line to 35.315% 53.386%, close, move to 15.495% 59.000%, line to 15.495% 67.395%, line to 12.072% 66.748%, line to 12.072% 72.666%, line to 15.495% 73.313%, line to 15.495% 70.836%, line to 23.243% 72.300%, line to 23.243% 60.464%, close, move to 30.991% 73.764%, line to 30.991% 79.683%, line to 46.487% 82.611%, line to 46.487% 76.693%, close, move to -0.000% 79.744%, line to -0.000% 85.662%, line to 3.423% 86.309%, line to 3.423% 80.391%, close, move to 18.919% 80.842%, line to 18.919% 92.679%, line to 26.667% 94.143%, line to 26.667% 82.306%, close, move to 55.135% 35.936%, line to 47.388% 34.472%, line to 47.388% 40.390%, line to 55.135% 41.855%, close, move to 35.315% 53.386%, line to 50.811% 56.315%, line to 50.811% 44.478%, line to 35.315% 41.550%, close, move to 62.883% 49.238%, line to 55.135% 47.773%, line to 55.135% 53.691%, line to 62.883% 55.156%, close, move to 46.487% 64.857%, line to 46.487% 76.693%, line to 54.234% 78.158%, line to 54.234% 66.321%, close, move to 66.306% 71.080%, line to 58.558% 69.615%, line to 58.558% 75.534%, line to 66.306% 76.998%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(6) { --face: #307256; --outline: shape(evenodd from 39.640% 9.335%, line to 43.964% 6.711%, line to 51.712% 8.176%, line to 56.036% 5.552%, line to 63.784% 7.016%, line to 68.108% 4.393%, line to 52.613% 1.464%, line to 48.288% 4.088%, line to 40.540% 2.624%, line to 31.892% 7.871%, close, move to 28.468% 33.374%, line to 31.892% 34.021%, line to 31.892% 31.297%, close, move to 50.811% 44.478%, line to 55.135% 41.855%, line to 39.640% 38.926%, line to 35.315% 41.550%, close, move to 24.144% 53.752%, line to 15.495% 59.000%, line to 23.243% 60.464%, line to 27.567% 57.840%, line to 27.567% 54.399%, close, move to 8.649% 68.578%, line to 4.325% 71.202%, line to 12.072% 72.666%, line to 12.072% 69.225%, close, move to 30.991% 79.683%, line to 23.243% 78.218%, line to 18.919% 80.842%, line to 26.667% 82.306%, close, move to 71.531% 38.072%, line to 63.784% 36.608%, line to 59.459% 39.231%, line to 67.207% 40.695%, close, move to 75.856% 49.763%, line to 75.856% 53.203%, line to 80.180% 50.580%, close, move to 87.928% 66.358%, line to 92.252% 67.175%, line to 96.576% 64.552%, line to 87.928% 62.917%, close, move to 50.811% 62.233%, line to 46.487% 64.857%, line to 54.234% 66.321%, line to 58.558% 63.697%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(7) { --face: #4c362d; --outline: shape(evenodd from 47.388% 99.573%, line to 49.290% 98.419%, line to 47.388% 98.059%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(8) { --face: #5e4339; --outline: shape(evenodd from 47.388% 98.059%, line to 31.892% 95.130%, line to 31.892% 96.644%, line to 47.388% 99.573%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(9) { --face: #8293a6; --outline: shape(evenodd from 63.784% 24.771%, line to 63.784% 30.689%, line to 68.108% 28.066%, line to 68.108% 22.148%, close, move to 70.630% 74.375%, line to 74.955% 71.751%, line to 74.955% 65.833%, line to 70.630% 68.456%, close, move to 82.703% 90.970%, line to 87.027% 88.347%, line to 87.027% 82.428%, line to 82.703% 85.052%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(10) { --face: #9ba6b1; --outline: shape(evenodd from 55.135% 30.018%, line to 63.784% 24.771%, line to 63.784% 18.853%, line to 55.135% 24.100%, close, move to 67.207% 46.614%, line to 67.207% 40.695%, line to 62.883% 43.319%, line to 62.883% 49.238%, close, move to 80.180% 50.580%, line to 84.504% 51.397%, line to 84.504% 47.956%, close, move to 87.928% 52.044%, line to 79.279% 57.291%, line to 79.279% 63.209%, line to 87.928% 57.962%, close, move to 70.630% 68.456%, line to 70.630% 62.538%, line to 66.306% 65.162%, line to 66.306% 71.080%, close, move to 82.703% 85.052%, line to 91.351% 79.805%, line to 91.351% 73.887%, line to 82.703% 79.134%, close, move to 74.054% 84.381%, line to 69.730% 87.004%, line to 69.730% 92.922%, line to 74.054% 90.299%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(11) { --face: #9fb3ca; --outline: shape(evenodd from 31.892% 25.625%, line to 31.892% 31.544%, line to 39.640% 33.008%, line to 39.640% 27.090%, close, move to 38.739% 75.229%, line to 46.487% 76.693%, line to 46.487% 70.775%, line to 38.739% 69.310%, close, move to 26.667% 94.143%, line to 34.415% 95.607%, line to 34.415% 89.689%, line to 26.667% 88.225%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(12) { --face: #bccad7; --outline: shape(evenodd from 27.567% 46.004%, line to 35.315% 47.468%, line to 35.315% 41.550%, line to 27.567% 40.085%, line to 31.892% 37.462%, line to 24.144% 35.998%, line to 24.144% 41.916%, line to 27.567% 42.563%, close, move to 23.243% 60.464%, line to 23.243% 66.382%, line to 38.739% 69.310%, line to 38.739% 63.392%, close, move to 3.423% 83.832%, line to 11.171% 85.296%, line to 11.171% 79.378%, line to 3.423% 77.913%, line to 7.748% 75.290%, line to -0.000% 73.825%, line to -0.000% 79.744%, line to 3.423% 80.391%, close, move to 26.667% 82.306%, line to 26.667% 88.225%, line to 42.162% 91.153%, line to 42.162% 85.235%, close, move to 55.135% 30.018%, line to 55.135% 24.100%, line to 47.388% 22.636%, line to 47.388% 28.554%, close, move to 62.883% 43.319%, line to 55.135% 41.855%, line to 55.135% 47.773%, line to 62.883% 49.238%, close, move to 66.306% 71.080%, line to 66.306% 65.162%, line to 58.558% 63.697%, line to 58.558% 69.615%, close, move to 69.730% 87.004%, line to 61.982% 85.540%, line to 61.982% 91.458%, line to 69.730% 92.922%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel"] > span:nth-child(13) { --face: #cdddea; --outline: shape(evenodd from 28.468% 33.374%, line to 24.144% 35.998%, line to 31.892% 37.462%, line to 31.892% 34.021%, close, move to 39.640% 38.926%, line to 31.892% 37.462%, line to 27.567% 40.085%, line to 35.315% 41.550%, close, move to 16.396% 52.288%, line to 24.144% 53.752%, line to 24.144% 47.587%, line to 20.721% 49.664%, close, move to 38.739% 63.392%, line to 43.063% 60.769%, line to 27.567% 57.840%, line to 23.243% 60.464%, close, move to 12.072% 72.666%, line to 4.325% 71.202%, line to -0.000% 73.825%, line to 7.748% 75.290%, close, move to 7.748% 75.290%, line to 3.423% 77.913%, line to 11.171% 79.378%, line to 15.495% 76.754%, close, move to 30.991% 79.683%, line to 26.667% 82.306%, line to 42.162% 85.235%, line to 46.487% 82.611%, close, move to 67.207% 40.695%, line to 59.459% 39.231%, line to 55.135% 41.855%, line to 62.883% 43.319%, close, move to 75.856% 49.763%, line to 80.180% 50.580%, line to 84.504% 47.956%, line to 75.856% 46.321%, close, move to 80.180% 50.580%, line to 75.856% 53.203%, line to 71.531% 55.827%, line to 79.279% 57.291%, line to 87.928% 52.044%, close, move to 70.630% 62.538%, line to 62.883% 61.074%, line to 58.558% 63.697%, line to 66.306% 65.162%, close, move to 82.703% 79.134%, line to 87.027% 76.510%, line to 91.351% 73.887%, line to 83.603% 72.422%, line to 74.955% 77.669%, close, move to 66.306% 82.916%, line to 61.982% 85.540%, line to 69.730% 87.004%, line to 74.054% 84.381%, close); }
 
 
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span { clip-path: var(--outline); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(1) { --face: #153e2e; --outline: shape(evenodd from 55.135% 24.100%, line to 63.784% 18.853%, line to 63.784% 7.016%, line to 55.135% 12.263%, close, move to 59.459% 39.231%, line to 68.108% 33.984%, line to 68.108% 28.066%, line to 63.784% 30.689%, line to 63.784% 24.771%, line to 55.135% 30.018%, line to 55.135% 35.936%, line to 59.459% 33.313%, close, move to 60.263% 37.652%, line to 60.263% 33.923%, line to 62.988% 32.270%, line to 62.988% 35.999%, close, move to 72.432% 34.801%, line to 72.432% 31.360%, line to 68.108% 33.984%, close, move to 62.883% 55.156%, line to 62.883% 61.074%, line to 71.531% 55.827%, line to 71.531% 49.909%, close, move to 63.687% 59.494%, line to 63.687% 55.766%, line to 66.411% 54.113%, line to 66.411% 57.841%, close, move to 50.811% 56.315%, line to 50.811% 62.233%, line to 55.135% 59.610%, line to 55.135% 53.691%, close, move to 66.306% 76.998%, line to 66.306% 82.916%, line to 70.630% 80.293%, line to 70.630% 74.375%, close, move to 54.234% 78.158%, line to 54.234% 84.076%, line to 58.558% 81.452%, line to 58.558% 75.534%, close, move to 57.658% 88.164%, line to 57.658% 94.082%, line to 57.658% 100.000%, line to 61.982% 97.376%, line to 61.982% 85.540%, close, move to 69.730% 92.922%, line to 69.730% 98.841%, line to 82.703% 90.970%, line to 82.703% 79.134%, line to 74.054% 84.381%, line to 74.054% 90.299%, close, move to 75.856% 47.285%, line to 75.856% 35.448%, line to 71.531% 38.072%, line to 71.531% 49.909%, close, move to 70.630% 62.538%, line to 70.630% 68.456%, line to 74.955% 65.833%, line to 74.955% 71.751%, line to 79.279% 69.128%, line to 79.279% 75.046%, line to 87.928% 69.799%, line to 87.928% 63.881%, line to 83.603% 66.504%, line to 83.603% 60.586%, line to 79.279% 63.209%, line to 79.279% 57.291%, close, move to 91.351% 73.887%, line to 91.351% 85.723%, line to 100.000% 80.476%, line to 100.000% 68.639%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(2) { --face: #1c4d3a; --outline: shape(evenodd from 39.640% 9.335%, line to 39.640% 33.008%, line to 31.892% 31.544%, line to 31.892% 37.462%, line to 47.388% 40.390%, line to 47.388% 34.472%, line to 55.135% 35.936%, line to 55.135% 30.018%, line to 47.388% 28.554%, line to 47.388% 22.636%, line to 55.135% 24.100%, line to 55.135% 12.263%, close, move to 41.071% 26.267%, line to 41.071% 22.539%, line to 45.952% 23.461%, line to 45.952% 27.190%, close, move to 27.567% 46.004%, line to 27.567% 47.388%, line to 25.575% 47.011%, line to 25.575% 43.283%, line to 27.567% 43.660%, line to 27.567% 42.563%, line to 24.144% 41.916%, line to 24.144% 53.752%, line to 27.567% 54.399%, line to 27.567% 51.922%, line to 35.315% 53.386%, line to 35.315% 47.468%, close, move to 35.315% 53.386%, line to 35.315% 59.305%, line to 50.811% 62.233%, line to 50.811% 56.315%, close, move to 15.495% 67.395%, line to 15.495% 59.000%, line to 19.820% 56.376%, line to 12.072% 54.912%, line to 12.072% 66.748%, close, move to 38.739% 63.392%, line to 38.739% 69.310%, line to 46.487% 70.775%, line to 46.487% 64.857%, close, move to 38.739% 69.310%, line to 23.243% 66.382%, line to 23.243% 72.300%, line to 15.495% 70.836%, line to 15.495% 76.754%, line to 30.991% 79.683%, line to 30.991% 73.764%, line to 38.739% 75.229%, close, move to 3.423% 89.750%, line to 18.919% 92.679%, line to 18.919% 80.842%, line to 11.171% 79.378%, line to 11.171% 85.296%, line to 3.423% 83.832%, close, move to 34.415% 95.607%, line to 57.658% 100.000%, line to 57.658% 88.164%, line to 42.162% 85.235%, line to 42.162% 91.153%, line to 34.415% 89.689%, close, move to 55.135% 53.691%, line to 55.135% 59.610%, line to 62.883% 61.074%, line to 62.883% 55.156%, close, move to 58.558% 75.534%, line to 58.558% 81.452%, line to 66.306% 82.916%, line to 66.306% 76.998%, close, move to 46.487% 76.693%, line to 46.487% 82.611%, line to 54.234% 84.076%, line to 54.234% 78.158%, close, move to 61.982% 97.376%, line to 69.730% 98.841%, line to 69.730% 92.922%, line to 61.982% 91.458%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(3) { --face: #1f5540; --outline: shape(evenodd from 52.613% 1.464%, line to 44.865% -0.000%, line to 40.540% 2.624%, line to 48.288% 4.088%, close, move to 55.135% 12.263%, line to 63.784% 7.016%, line to 56.036% 5.552%, line to 51.712% 8.176%, line to 43.964% 6.711%, line to 39.640% 9.335%, close, move to 16.396% 52.288%, line to 12.072% 54.912%, line to 19.820% 56.376%, line to 24.144% 53.752%, close, move to 55.135% 59.610%, line to 50.811% 62.233%, line to 58.558% 63.697%, line to 62.883% 61.074%, close, move to 50.811% 62.233%, line to 43.063% 60.769%, line to 38.739% 63.392%, line to 46.487% 64.857%, close, move to 12.072% 69.225%, line to 12.072% 66.748%, line to 12.072% 66.501%, line to 8.649% 68.578%, close, move to 7.748% 75.290%, line to 15.495% 76.754%, line to 15.495% 73.313%, line to 12.072% 72.666%, close, move to 23.243% 78.218%, line to 15.495% 76.754%, line to 11.171% 79.378%, line to 18.919% 80.842%, close, move to 57.658% 88.164%, line to 66.306% 82.916%, line to 58.558% 81.452%, line to 54.234% 84.076%, line to 46.487% 82.611%, line to 42.162% 85.235%, close, move to 68.108% 30.543%, line to 68.108% 33.984%, line to 72.432% 31.360%, close, move to 75.856% 35.448%, line to 68.108% 33.984%, line to 63.784% 36.608%, line to 71.531% 38.072%, close, move to 70.630% 62.538%, line to 79.279% 57.291%, line to 71.531% 55.827%, line to 62.883% 61.074%, close, move to 91.351% 73.887%, line to 95.676% 71.263%, line to 100.000% 68.639%, line to 87.928% 66.358%, line to 87.928% 69.799%, line to 83.603% 72.422%, close, move to 74.054% 84.381%, line to 78.378% 81.757%, line to 82.703% 79.134%, line to 74.955% 77.669%, line to 66.306% 82.916%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(4) { --face: #22553f; --outline: shape(evenodd from 63.784% 24.771%, line to 68.108% 22.148%, line to 68.108% 4.393%, line to 63.784% 7.016%, close, move to 59.459% 33.313%, line to 55.135% 35.936%, line to 55.135% 41.855%, line to 59.459% 39.231%, close, move to 55.135% 53.691%, line to 55.135% 47.773%, line to 55.135% 41.855%, line to 50.811% 44.478%, line to 50.811% 56.315%, close, move to 62.883% 49.238%, line to 62.883% 55.156%, line to 71.531% 49.909%, line to 71.531% 38.072%, line to 67.207% 40.695%, line to 67.207% 46.614%, close, move to 58.558% 75.534%, line to 58.558% 63.697%, line to 54.234% 66.321%, line to 54.234% 78.158%, close, move to 75.856% 47.285%, line to 71.531% 49.909%, line to 71.531% 55.827%, line to 75.856% 53.203%, close, move to 87.928% 57.962%, line to 83.603% 60.586%, line to 83.603% 66.504%, line to 87.928% 63.881%, close, move to 92.252% 67.175%, line to 96.576% 67.992%, line to 96.576% 64.552%, close, move to 70.630% 68.456%, line to 66.306% 71.080%, line to 66.306% 76.998%, line to 70.630% 74.375%, close, move to 70.630% 80.293%, line to 79.279% 75.046%, line to 79.279% 69.128%, line to 70.630% 74.375%, close, move to 71.434% 78.713%, line to 71.434% 74.985%, line to 74.159% 73.332%, line to 74.159% 77.060%, close, move to 87.027% 82.428%, line to 87.027% 88.347%, line to 91.351% 85.723%, line to 91.351% 79.805%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(5) { --face: #2b684e; --outline: shape(evenodd from 31.892% 25.625%, line to 39.640% 27.090%, line to 39.640% 9.335%, line to 31.892% 7.871%, close, move to 27.567% 51.922%, line to 27.567% 57.840%, line to 35.315% 59.305%, line to 35.315% 53.386%, close, move to 15.495% 59.000%, line to 15.495% 67.395%, line to 12.072% 66.748%, line to 12.072% 72.666%, line to 15.495% 73.313%, line to 15.495% 70.836%, line to 23.243% 72.300%, line to 23.243% 60.464%, close, move to 16.927% 60.366%, line to 21.808% 61.289%, line to 21.808% 65.018%, line to 16.927% 64.095%, close, move to 30.991% 73.764%, line to 30.991% 79.683%, line to 46.487% 82.611%, line to 46.487% 76.693%, close, move to 37.303% 79.783%, line to 32.422% 78.860%, line to 32.422% 75.132%, line to 37.303% 76.054%, close, move to -0.000% 79.744%, line to -0.000% 85.662%, line to 3.423% 86.309%, line to 3.423% 80.391%, close, move to 18.919% 80.842%, line to 18.919% 92.679%, line to 26.667% 94.143%, line to 26.667% 82.306%, close, move to 55.135% 35.936%, line to 47.388% 34.472%, line to 47.388% 40.390%, line to 55.135% 41.855%, close, move to 35.315% 53.386%, line to 50.811% 56.315%, line to 50.811% 44.478%, line to 35.315% 41.550%, close, move to 62.883% 49.238%, line to 55.135% 47.773%, line to 55.135% 53.691%, line to 62.883% 55.156%, close, move to 46.487% 64.857%, line to 46.487% 76.693%, line to 54.234% 78.158%, line to 54.234% 66.321%, close, move to 47.918% 66.224%, line to 52.799% 67.146%, line to 52.799% 70.875%, line to 47.918% 69.952%, close, move to 66.306% 71.080%, line to 58.558% 69.615%, line to 58.558% 75.534%, line to 66.306% 76.998%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(6) { --face: #307256; --outline: shape(evenodd from 39.640% 9.335%, line to 43.964% 6.711%, line to 51.712% 8.176%, line to 56.036% 5.552%, line to 63.784% 7.016%, line to 68.108% 4.393%, line to 52.613% 1.464%, line to 48.288% 4.088%, line to 40.540% 2.624%, line to 31.892% 7.871%, close, move to 28.468% 33.374%, line to 31.892% 34.021%, line to 31.892% 31.297%, close, move to 50.811% 44.478%, line to 55.135% 41.855%, line to 39.640% 38.926%, line to 35.315% 41.550%, close, move to 24.144% 53.752%, line to 15.495% 59.000%, line to 23.243% 60.464%, line to 27.567% 57.840%, line to 27.567% 54.399%, close, move to 8.649% 68.578%, line to 4.325% 71.202%, line to 12.072% 72.666%, line to 12.072% 69.225%, close, move to 30.991% 79.683%, line to 23.243% 78.218%, line to 18.919% 80.842%, line to 26.667% 82.306%, close, move to 71.531% 38.072%, line to 63.784% 36.608%, line to 59.459% 39.231%, line to 67.207% 40.695%, close, move to 75.856% 49.763%, line to 75.856% 53.203%, line to 80.180% 50.580%, close, move to 87.928% 66.358%, line to 92.252% 67.175%, line to 96.576% 64.552%, line to 87.928% 62.917%, close, move to 50.811% 62.233%, line to 46.487% 64.857%, line to 54.234% 66.321%, line to 58.558% 63.697%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(7) { --face: #4c362d; --outline: shape(evenodd from 47.388% 99.573%, line to 49.290% 98.419%, line to 47.388% 98.059%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(8) { --face: #5e4339; --outline: shape(evenodd from 47.388% 98.059%, line to 31.892% 95.130%, line to 31.892% 96.644%, line to 47.388% 99.573%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(9) { --face: #69daff; --outline: shape(evenodd from 25.575% 47.011%, line to 27.567% 47.388%, line to 27.567% 43.660%, line to 25.575% 43.283%, close, move to 47.918% 66.224%, line to 47.918% 69.952%, line to 52.799% 70.875%, line to 52.799% 67.146%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(10) { --face: #8293a6; --outline: shape(evenodd from 63.784% 24.771%, line to 63.784% 30.689%, line to 68.108% 28.066%, line to 68.108% 22.148%, close, move to 70.630% 74.375%, line to 74.955% 71.751%, line to 74.955% 65.833%, line to 70.630% 68.456%, close, move to 82.703% 90.970%, line to 87.027% 88.347%, line to 87.027% 82.428%, line to 82.703% 85.052%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(11) { --face: #9ba6b1; --outline: shape(evenodd from 55.135% 30.018%, line to 63.784% 24.771%, line to 63.784% 18.853%, line to 55.135% 24.100%, close, move to 67.207% 46.614%, line to 67.207% 40.695%, line to 62.883% 43.319%, line to 62.883% 49.238%, close, move to 80.180% 50.580%, line to 84.504% 51.397%, line to 84.504% 47.956%, close, move to 87.928% 52.044%, line to 79.279% 57.291%, line to 79.279% 63.209%, line to 87.928% 57.962%, close, move to 70.630% 68.456%, line to 70.630% 62.538%, line to 66.306% 65.162%, line to 66.306% 71.080%, close, move to 82.703% 85.052%, line to 91.351% 79.805%, line to 91.351% 73.887%, line to 82.703% 79.134%, close, move to 74.054% 84.381%, line to 69.730% 87.004%, line to 69.730% 92.922%, line to 74.054% 90.299%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(12) { --face: #9fb3ca; --outline: shape(evenodd from 31.892% 25.625%, line to 31.892% 31.544%, line to 39.640% 33.008%, line to 39.640% 27.090%, close, move to 38.739% 75.229%, line to 46.487% 76.693%, line to 46.487% 70.775%, line to 38.739% 69.310%, close, move to 26.667% 94.143%, line to 34.415% 95.607%, line to 34.415% 89.689%, line to 26.667% 88.225%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(13) { --face: #bccad7; --outline: shape(evenodd from 27.567% 46.004%, line to 35.315% 47.468%, line to 35.315% 41.550%, line to 27.567% 40.085%, line to 31.892% 37.462%, line to 24.144% 35.998%, line to 24.144% 41.916%, line to 27.567% 42.563%, close, move to 23.243% 60.464%, line to 23.243% 66.382%, line to 38.739% 69.310%, line to 38.739% 63.392%, close, move to 3.423% 83.832%, line to 11.171% 85.296%, line to 11.171% 79.378%, line to 3.423% 77.913%, line to 7.748% 75.290%, line to -0.000% 73.825%, line to -0.000% 79.744%, line to 3.423% 80.391%, close, move to 26.667% 82.306%, line to 26.667% 88.225%, line to 42.162% 91.153%, line to 42.162% 85.235%, close, move to 55.135% 30.018%, line to 55.135% 24.100%, line to 47.388% 22.636%, line to 47.388% 28.554%, close, move to 62.883% 43.319%, line to 55.135% 41.855%, line to 55.135% 47.773%, line to 62.883% 49.238%, close, move to 66.306% 71.080%, line to 66.306% 65.162%, line to 58.558% 63.697%, line to 58.558% 69.615%, close, move to 69.730% 87.004%, line to 61.982% 85.540%, line to 61.982% 91.458%, line to 69.730% 92.922%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(14) { --face: #cdddea; --outline: shape(evenodd from 28.468% 33.374%, line to 24.144% 35.998%, line to 31.892% 37.462%, line to 31.892% 34.021%, close, move to 39.640% 38.926%, line to 31.892% 37.462%, line to 27.567% 40.085%, line to 35.315% 41.550%, close, move to 16.396% 52.288%, line to 24.144% 53.752%, line to 24.144% 47.587%, line to 20.721% 49.664%, close, move to 38.739% 63.392%, line to 43.063% 60.769%, line to 27.567% 57.840%, line to 23.243% 60.464%, close, move to 12.072% 72.666%, line to 4.325% 71.202%, line to -0.000% 73.825%, line to 7.748% 75.290%, close, move to 7.748% 75.290%, line to 3.423% 77.913%, line to 11.171% 79.378%, line to 15.495% 76.754%, close, move to 30.991% 79.683%, line to 26.667% 82.306%, line to 42.162% 85.235%, line to 46.487% 82.611%, close, move to 67.207% 40.695%, line to 59.459% 39.231%, line to 55.135% 41.855%, line to 62.883% 43.319%, close, move to 75.856% 49.763%, line to 80.180% 50.580%, line to 84.504% 47.956%, line to 75.856% 46.321%, close, move to 80.180% 50.580%, line to 75.856% 53.203%, line to 71.531% 55.827%, line to 79.279% 57.291%, line to 87.928% 52.044%, close, move to 70.630% 62.538%, line to 62.883% 61.074%, line to 58.558% 63.697%, line to 66.306% 65.162%, close, move to 82.703% 79.134%, line to 87.027% 76.510%, line to 91.351% 73.887%, line to 83.603% 72.422%, line to 74.955% 77.669%, close, move to 66.306% 82.916%, line to 61.982% 85.540%, line to 69.730% 87.004%, line to 74.054% 84.381%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(15) { --face: #ff3c48; --outline: shape(evenodd from 41.071% 22.539%, line to 41.071% 26.267%, line to 45.952% 27.190%, line to 45.952% 23.461%, close, move to 63.687% 59.494%, line to 66.411% 57.841%, line to 66.411% 54.113%, line to 63.687% 55.766%, close, move to 71.434% 78.713%, line to 74.159% 77.060%, line to 74.159% 73.332%, line to 71.434% 74.985%, close); }
-.tree-mesh[data-model="Snowy_Pine_Voxel_Lit"] > span:nth-child(16) { --face: #ffc438; --outline: shape(evenodd from 60.263% 33.923%, line to 60.263% 37.652%, line to 62.988% 35.999%, line to 62.988% 32.270%, close, move to 16.927% 64.095%, line to 21.808% 65.018%, line to 21.808% 61.289%, line to 16.927% 60.366%, close, move to 32.422% 78.860%, line to 37.303% 79.783%, line to 37.303% 76.054%, line to 32.422% 75.132%, close); }
 
-.tree-mesh--festive { display: none; }
+.pine-image--festive { display: none; }
 
 @property --tree-lights {
   syntax: "<integer>";
@@ -464,11 +439,11 @@ body:has(.grid .row > i:hover) .cloud-bank {
     animation-play-state: var(--start-planting);
   }
 
-  .tree-mesh--plain {
+  .pine-image--plain {
     display: if(style(--tree-lights: 1): none; else: block);
   }
 
-  .tree-mesh--festive {
+  .pine-image--festive {
     display: if(style(--tree-lights: 1): block; else: none);
   }
 }
@@ -561,8 +536,8 @@ body:has(.grid .row > i:hover) .cloud-bank {
 @supports (opacity: if(style(--winter-phase: 2): 1; else: 0)) {
   .town-finale {
     --finale-start: calc(var(--flight-start) + var(--flight-time) + 650ms);
-    --town-reveal: calc(var(--finale-start) + 1250ms);
-    --town-reveal-length: 1500ms;
+    --town-reveal: calc(var(--finale-start) + 1000ms);
+    --town-reveal-length: 850ms;
     --outro-start: calc(var(--town-reveal) + var(--town-reveal-length) + 8s);
     position: fixed;
     z-index: 6;
@@ -614,24 +589,39 @@ body:has(.grid .row > i:hover) .cloud-bank {
 
 /* Animate light and snow over the still town render. */
 .finale-effects,
+.finale-effects::before,
 .finale-effects::after {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-.finale-effects::after {
+/* Independent flake layers keep the pattern from moving in lockstep. */
+.finale-effects::before {
   content: "";
   background-image:
     radial-gradient(circle at 18px 24px, #f4faff 1px, transparent 1.7px),
-    radial-gradient(circle at 56px 48px, #d7eaffb0 1px, transparent 1.6px),
-    radial-gradient(circle at 72px 15px, #f4faff 1.5px, transparent 2px);
+    radial-gradient(circle at 79px 56px, #d7eaff90 .7px, transparent 1.4px),
+    radial-gradient(circle at 46px 104px, #eaf6ffae .8px, transparent 1.5px);
   background-size: 103px 127px, 157px 173px, 199px 211px;
-  animation: town-snow 5s linear infinite;
+  animation: town-snow-fine 7.3s linear -3.1s infinite;
 }
 
-@keyframes town-snow {
-  to { background-position: 0 127px, 0 173px, 0 211px; }
+.finale-effects::after {
+  content: "";
+  background-image:
+    radial-gradient(circle at 72px 15px, #f4faff 1.4px, transparent 2px),
+    radial-gradient(circle at 31px 109px, #e6f5ffd0 1.1px, transparent 1.8px);
+  background-size: 181px 193px, 233px 271px;
+  animation: town-snow-near 5.1s linear -1.7s infinite;
+}
+
+@keyframes town-snow-fine {
+  to { background-position: 103px 127px, 0 173px, 0 211px; }
+}
+
+@keyframes town-snow-near {
+  to { background-position: -181px 193px, 0 271px; }
 }
 
 .finale-light,
